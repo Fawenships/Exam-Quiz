@@ -9,22 +9,13 @@
 
   <title>Exam Quiz Haiti</title>
 
-  <meta
-    name="description"
-    content="Exam Quiz Haiti : entraînez-vous gratuitement avec des quiz pour le Baccalauréat NS4, histoire, sciences, culture générale et autres matières."
-  >
+  <meta name="description" content="Exam Quiz Haiti : entraînez-vous gratuitement avec des quiz pour le Baccalauréat NS4, histoire, sciences, culture générale et autres matières.">
 
   <link rel="canonical" href="https://examquizhaiti.com/">
 
   <meta property="og:title" content="Exam Quiz Haiti">
-  <meta
-    property="og:description"
-    content="Entraînez-vous gratuitement avec des quiz pour le Baccalauréat NS4, histoire, sciences, culture générale et autres matières."
-  >
-  <meta
-    property="og:image"
-    content="https://examquizhaiti.com/icons/icon-192.png"
-  >
+  <meta property="og:description" content="Entraînez-vous gratuitement avec des quiz pour le Baccalauréat NS4, histoire, sciences, culture générale et autres matières.">
+  <meta property="og:image" content="https://examquizhaiti.com/icons/icon-192.png">
   <meta property="og:url" content="https://examquizhaiti.com/">
   <meta property="og:type" content="website">
 
@@ -39,8 +30,7 @@
   </script>
 
   <style>
-
-    :root{
+    :root {
       --purple:#24113f;
       --purple2:#4b2481;
       --blue:#1764c0;
@@ -51,36 +41,33 @@
       --card:#fff;
     }
 
-    *{
+    * {
       box-sizing:border-box;
     }
 
-    html{
+    html {
       scroll-behavior:smooth;
     }
 
-    body{
+    body {
       margin:0;
       font-family:Arial,Helvetica,sans-serif;
       color:var(--text);
       background:var(--light);
     }
 
-    button,
-    a{
+    button,a {
       font:inherit;
     }
 
-    a{
+    a {
       text-decoration:none;
       color:inherit;
     }
 
-    /* =========================
-       HEADER
-    ========================= */
+    /* HEADER */
 
-    .site-header{
+    .site-header {
       position:sticky;
       top:0;
       z-index:1000;
@@ -93,20 +80,20 @@
       box-shadow:0 2px 12px rgba(0,0,0,.12);
     }
 
-    .logo{
+    .logo {
       display:flex;
       align-items:center;
       min-width:0;
     }
 
-    .logo img{
+    .logo img {
       width:170px;
       max-width:55vw;
       height:auto;
       display:block;
     }
 
-    .desktop-nav{
+    .desktop-nav {
       display:flex;
       align-items:center;
       gap:24px;
@@ -114,17 +101,17 @@
       font-size:15px;
     }
 
-    .desktop-nav a{
+    .desktop-nav a {
       opacity:.9;
       transition:.2s;
     }
 
-    .desktop-nav a:hover{
+    .desktop-nav a:hover {
       opacity:1;
       color:#7eb5ff;
     }
 
-    .menu-btn{
+    .menu-btn {
       display:none;
       border:0;
       background:transparent;
@@ -135,7 +122,7 @@
       padding:4px;
     }
 
-    .mobile-nav{
+    .mobile-nav {
       display:none;
       position:absolute;
       top:76px;
@@ -146,22 +133,20 @@
       box-shadow:0 8px 18px rgba(0,0,0,.18);
     }
 
-    .mobile-nav.open{
+    .mobile-nav.open {
       display:block;
     }
 
-    .mobile-nav a{
+    .mobile-nav a {
       display:block;
       color:#fff;
       padding:14px 0;
       border-bottom:1px solid rgba(255,255,255,.1);
     }
 
-    /* =========================
-       HERO
-    ========================= */
+    /* HERO */
 
-    .hero{
+    .hero {
       min-height:610px;
       display:flex;
       align-items:center;
@@ -180,34 +165,34 @@
     }
 
     .hero:before,
-    .hero:after{
+    .hero:after {
       content:"";
       position:absolute;
       border-radius:50%;
       background:rgba(255,255,255,.06);
     }
 
-    .hero:before{
+    .hero:before {
       width:420px;
       height:420px;
       top:-230px;
       right:-120px;
     }
 
-    .hero:after{
+    .hero:after {
       width:300px;
       height:300px;
       bottom:-200px;
       left:-100px;
     }
 
-    .hero-content{
+    .hero-content {
       max-width:820px;
       position:relative;
       z-index:1;
     }
 
-    .hero-brand{
+    .hero-brand {
       display:flex;
       justify-content:center;
       align-items:center;
@@ -218,14 +203,14 @@
       letter-spacing:-2px;
     }
 
-    .hero-brand span{
+    .hero-brand span {
       width:3px;
       height:72px;
       background:#fff;
       display:inline-block;
     }
 
-    .hero h1{
+    .hero h1 {
       margin:0 auto 24px;
       font-size:23px;
       letter-spacing:6px;
@@ -235,7 +220,7 @@
       text-transform:uppercase;
     }
 
-    .hero p{
+    .hero p {
       font-size:17px;
       line-height:1.7;
       max-width:650px;
@@ -243,7 +228,7 @@
       color:#eef5ff;
     }
 
-    .primary-btn{
+    .primary-btn {
       border:0;
       border-radius:40px;
       padding:18px 48px;
@@ -256,25 +241,23 @@
       transition:.2s;
     }
 
-    .primary-btn:hover{
+    .primary-btn:hover {
       transform:translateY(-2px);
       background:#3c8bf5;
     }
 
-    /* =========================
-       CONTENT
-    ========================= */
+    /* CONTENT */
 
-    .section{
+    .section {
       padding:85px 7%;
       background:#fff;
     }
 
-    .section.alt{
+    .section.alt {
       background:#f7f8fc;
     }
 
-    .section-title{
+    .section-title {
       text-align:center;
       font-size:44px;
       font-weight:400;
@@ -282,7 +265,7 @@
       text-transform:uppercase;
     }
 
-    .section-intro{
+    .section-intro {
       max-width:850px;
       margin:0 auto 45px;
       color:#555;
@@ -291,11 +274,9 @@
       line-height:1.8;
     }
 
-    /* =========================
-       QUIZ
-    ========================= */
+    /* QUIZ */
 
-    .quiz-shell{
+    .quiz-shell {
       max-width:900px;
       margin:0 auto;
       background:#fff;
@@ -305,23 +286,23 @@
       border:1px solid #eee;
     }
 
-    .quiz-progress{
+    .quiz-progress {
       color:#6b7280;
       margin-bottom:15px;
       font-weight:bold;
     }
 
-    .quiz-shell h2{
+    .quiz-shell h2 {
       line-height:1.5;
       margin:10px 0 24px;
     }
 
-    .answers{
+    .answers {
       display:grid;
       gap:12px;
     }
 
-    .answer-btn{
+    .answer-btn {
       width:100%;
       border:1px solid #dce2eb;
       background:#fff;
@@ -333,19 +314,19 @@
       transition:.2s;
     }
 
-    .answer-btn:hover{
+    .answer-btn:hover {
       border-color:#3180e8;
       background:#f1f7ff;
       transform:translateX(2px);
     }
 
-    .levels-grid{
+    .levels-grid {
       display:grid;
       grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
       gap:12px;
     }
 
-    .level-btn{
+    .level-btn {
       border:0;
       border-radius:12px;
       padding:15px;
@@ -354,12 +335,12 @@
       cursor:pointer;
     }
 
-    .level-btn.locked{
+    .level-btn.locked {
       background:#aeb5c0;
       cursor:not-allowed;
     }
 
-    .result{
+    .result {
       margin:12px 0;
       font-weight:bold;
       line-height:1.5;
@@ -368,7 +349,7 @@
     .restart-btn,
     .hint-btn,
     .start-btn,
-    .install-btn{
+    .install-btn {
       width:100%;
       border:0;
       border-radius:12px;
@@ -378,28 +359,28 @@
       margin-top:10px;
     }
 
-    .restart-btn{
+    .restart-btn {
       background:#1764c0;
     }
 
-    .hint-btn{
+    .hint-btn {
       background:#7040bd;
     }
 
-    .start-btn{
+    .start-btn {
       background:#1764c0;
     }
 
-    .install-btn{
+    .install-btn {
       background:#e99619;
     }
 
-    .install-btn:disabled{
+    .install-btn:disabled {
       opacity:.45;
       cursor:not-allowed;
     }
 
-    .badge{
+    .badge {
       display:inline-block;
       margin-top:12px;
       padding:10px 15px;
@@ -409,7 +390,7 @@
       font-weight:bold;
     }
 
-    .ai-panel{
+    .ai-panel {
       margin-top:22px;
       padding:18px;
       border-radius:15px;
@@ -417,16 +398,16 @@
       border:1px solid #d9e6ff;
     }
 
-    .ai-panel h3{
+    .ai-panel h3 {
       margin-top:0;
       color:#315aa0;
     }
 
-    .landing-card{
+    .landing-card {
       text-align:center;
     }
 
-    .landing-card .quiz-icon{
+    .landing-card .quiz-icon {
       width:120px;
       height:120px;
       border-radius:30px;
@@ -440,7 +421,7 @@
       box-shadow:0 10px 25px rgba(40,70,150,.2);
     }
 
-    .reassure{
+    .reassure {
       margin:20px auto;
       max-width:650px;
       padding:18px;
@@ -451,81 +432,204 @@
       text-align:left;
     }
 
-    /* =========================
-       CATEGORIES
-    ========================= */
+    /* CATEGORIES - IDENTITÉ EXAMQUIZ */
 
-    .categories{
+    #categories {
+      position:relative;
+      overflow:hidden;
+      background:#f7f6fa;
+    }
+
+    #categories .section-title {
+      color:var(--purple);
+      font-family:Arial,Helvetica,sans-serif;
+      font-weight:700;
+      letter-spacing:-1.5px;
+      margin-bottom:16px;
+    }
+
+    #categories .section-intro {
+      color:#686477;
+      max-width:720px;
+      margin-bottom:48px;
+    }
+
+    .categories {
       display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:20px;
-      max-width:700px;
-      margin:auto;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:24px;
+      max-width:760px;
+      margin:0 auto;
     }
 
-    .category{
+    .category {
+      --card-accent:#4b2481;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      min-height:260px;
+      padding:30px 30px 27px;
+      overflow:hidden;
+      text-align:left;
+      color:var(--purple);
       background:#fff;
-      border-radius:18px;
-      padding:26px 20px;
-      text-align:center;
-      box-shadow:0 8px 25px rgba(0,0,0,.07);
-      border:1px solid #eee;
-      transition:.2s;
-      display:block;
+      border:1px solid #e8e2f0;
+      border-radius:10px;
+      box-shadow:0 5px 18px rgba(36,17,63,.045);
+      transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
     }
 
-    .category:hover{
+    .category:nth-child(2) {
+      --card-accent:#1764c0;
+    }
+
+    .category::before {
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:4px;
+      height:100%;
+      background:var(--card-accent);
+      transform:scaleY(.28);
+      transform-origin:top;
+      transition:transform .3s ease;
+    }
+
+    .category::after {
+      content:attr(data-number);
+      position:absolute;
+      top:20px;
+      right:24px;
+      color:#e8e2f0;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:2px;
+    }
+
+    .category:hover {
       transform:translateY(-5px);
-      box-shadow:0 14px 30px rgba(0,0,0,.1);
+      border-color:#c9b8df;
+      box-shadow:0 16px 32px rgba(36,17,63,.10);
     }
 
-    .category .emoji{
-      font-size:40px;
-      margin-bottom:12px;
+    .category:hover::before {
+      transform:scaleY(1);
     }
 
-    .category h3{
-      margin:8px 0;
-      font-size:19px;
+    .category .emoji {
+      width:48px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 0 27px;
+      border-radius:9px;
+      background:#f0eafa;
+      color:var(--card-accent);
+      font-size:0;
     }
 
-    .category p{
+    .category:nth-child(1) .emoji::before {
+      content:"∑";
+      font-size:27px;
+      font-weight:700;
+    }
+
+    .category:nth-child(2) .emoji {
+      background:#eaf2fc;
+    }
+
+    .category:nth-child(2) .emoji::before {
+      content:"✦";
+      font-size:25px;
+    }
+
+    .category h3 {
+      position:relative;
+      margin:0 0 11px;
+      color:var(--purple);
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:-.4px;
+    }
+
+    .category p {
+      position:relative;
       margin:0;
-      color:#777;
-      line-height:1.5;
+      color:#716d7b;
+      font-size:14px;
+      line-height:1.75;
     }
 
-    @media(min-width:481px){
+    .category .category-action {
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      margin-top:auto;
+      padding-top:23px;
+      color:var(--card-accent);
+      font-size:13px;
+      font-weight:700;
+    }
 
-      .category:last-child:nth-child(odd){
-        grid-column:1 / -1;
-        justify-self:center;
-        width:calc(50% - 10px);
+    .category .category-action::after {
+      content:"→";
+      font-size:18px;
+      transition:transform .2s ease;
+    }
+
+    .category:hover .category-action::after {
+      transform:translateX(5px);
+    }
+
+    @media(max-width:800px) {
+      .categories {
+        gap:16px;
       }
 
+      .category {
+        padding:25px 22px;
+      }
     }
 
-    /* =========================
-       KONKOU
-    ========================= */
+    @media(max-width:480px) {
+      .categories {
+        grid-template-columns:1fr;
+        max-width:420px;
+        gap:15px;
+      }
 
-    .konkou-section{
+      .category {
+        min-height:225px;
+        padding:25px 24px;
+      }
+
+      #categories .section-title {
+        letter-spacing:-1px;
+      }
+
+      #categories .section-intro {
+        margin-bottom:32px;
+      }
+    }
+
+    /* KONKOU */
+
+    .konkou-section {
       padding:45px 6%;
-      background:linear-gradient(
-        135deg,
-        #24113f,
-        #1764c0
-      );
+      background:linear-gradient(135deg,#24113f,#1764c0);
       color:#fff;
       text-align:center;
     }
 
-    .konkou-card{
+    .konkou-card {
       max-width:700px;
       margin:0 auto;
     }
 
-    .konkou-icon{
+    .konkou-icon {
       width:65px;
       height:65px;
       margin:0 auto 15px;
@@ -538,12 +642,12 @@
       box-shadow:0 6px 15px rgba(0,0,0,.12);
     }
 
-    .konkou-section h2{
+    .konkou-section h2 {
       margin:0 0 10px;
       font-size:28px;
     }
 
-    .konkou-section p{
+    .konkou-section p {
       max-width:600px;
       margin:0 auto 12px;
       color:#eef5ff;
@@ -551,7 +655,7 @@
       line-height:1.5;
     }
 
-    .konkou-btn-section{
+    .konkou-btn-section {
       display:inline-block;
       margin-top:8px;
       padding:11px 22px;
@@ -564,59 +668,55 @@
       transition:.2s;
     }
 
-    .konkou-btn-section:hover{
+    .konkou-btn-section:hover {
       transform:translateY(-2px);
       box-shadow:0 6px 15px rgba(0,0,0,.2);
     }
 
-    /* =========================
-       SOCIAL
-    ========================= */
+    /* SOCIAL */
 
-    .social-section{
+    .social-section {
       background:#000;
       color:#fff;
       text-align:center;
       padding:75px 7%;
     }
 
-    .social-section p{
+    .social-section p {
       max-width:700px;
       margin:0 auto 35px;
       font-size:18px;
       line-height:1.8;
     }
 
-    .socials{
+    .socials {
       display:flex;
       justify-content:center;
       gap:30px;
       flex-wrap:wrap;
     }
 
-    .socials a{
+    .socials a {
       font-size:34px;
       color:#fff;
       transition:.2s;
     }
 
-    .socials a:hover{
+    .socials a:hover {
       color:#4f91ff;
       transform:scale(1.08);
     }
 
-    /* =========================
-       FOOTER
-    ========================= */
+    /* FOOTER */
 
-    footer{
+    footer {
       background:#000;
       color:#fff;
       padding:60px 7% 25px;
       border-top:1px solid #2b2b2b;
     }
 
-    .footer-grid{
+    .footer-grid {
       max-width:1100px;
       margin:auto;
       display:grid;
@@ -624,25 +724,25 @@
       gap:50px;
     }
 
-    footer h3{
+    footer h3 {
       letter-spacing:5px;
       font-size:18px;
       font-weight:400;
       margin-top:0;
     }
 
-    footer p{
+    footer p {
       color:#bbb;
       line-height:1.8;
     }
 
-    .footer-links a{
+    .footer-links a {
       display:block;
       color:#3782df;
       margin:16px 0;
     }
 
-    .footer-bottom{
+    .footer-bottom {
       max-width:1100px;
       margin:50px auto 0;
       padding-top:25px;
@@ -654,21 +754,19 @@
       font-size:14px;
     }
 
-    .footer-socials{
+    .footer-socials {
       display:flex;
       gap:20px;
     }
 
-    .footer-socials a{
+    .footer-socials a {
       color:#aaa;
       font-size:22px;
     }
 
-    /* =========================
-       DÉVELOPPEUR
-    ========================= */
+    /* DÉVELOPPEUR */
 
-    .developer-hero{
+    .developer-hero {
       display:inline-flex;
       flex-direction:column;
       align-items:center;
@@ -681,25 +779,25 @@
       box-shadow:0 8px 25px rgba(0,0,0,.12);
     }
 
-    .developer-hero span{
+    .developer-hero span {
       font-size:11px;
       letter-spacing:4px;
       color:#b9d5ff;
       font-weight:bold;
     }
 
-    .developer-hero strong{
+    .developer-hero strong {
       font-size:25px;
       color:#fff;
       letter-spacing:.5px;
     }
 
-    .developer-hero small{
+    .developer-hero small {
       color:#dbeaff;
       font-size:13px;
     }
 
-    .bio-btn{
+    .bio-btn {
       margin-top:10px;
       border:1px solid rgba(255,255,255,.4);
       background:rgba(255,255,255,.08);
@@ -712,12 +810,12 @@
       transition:.2s;
     }
 
-    .bio-btn:hover{
+    .bio-btn:hover {
       background:rgba(255,255,255,.2);
       transform:translateY(-1px);
     }
 
-    .bio-overlay{
+    .bio-overlay {
       display:none;
       position:fixed;
       inset:0;
@@ -728,11 +826,11 @@
       padding:20px;
     }
 
-    .bio-overlay.open{
+    .bio-overlay.open {
       display:flex;
     }
 
-    .bio-modal{
+    .bio-modal {
       max-width:520px;
       width:100%;
       max-height:85vh;
@@ -746,7 +844,7 @@
       text-align:left;
     }
 
-    .bio-close{
+    .bio-close {
       position:absolute;
       top:14px;
       right:16px;
@@ -758,11 +856,11 @@
       color:#888;
     }
 
-    .bio-close:hover{
+    .bio-close:hover {
       color:#222;
     }
 
-    .bio-avatar{
+    .bio-avatar {
       width:80px;
       height:80px;
       border-radius:50%;
@@ -775,26 +873,26 @@
       background:linear-gradient(135deg,#5b3aa1,#2378dc);
     }
 
-    .bio-modal h3{
+    .bio-modal h3 {
       text-align:center;
       margin:0 4px 2px;
       font-size:21px;
     }
 
-    .bio-modal .bio-role{
+    .bio-modal .bio-role {
       text-align:center;
       color:var(--muted);
       font-size:14px;
       margin-bottom:18px;
     }
 
-    .bio-modal p{
+    .bio-modal p {
       line-height:1.7;
       color:#333;
       margin:0 0 14px;
     }
 
-    .developer-card{
+    .developer-card {
       max-width:520px;
       margin:20px auto 25px;
       padding:18px;
@@ -807,181 +905,175 @@
       box-shadow:0 10px 25px rgba(23,100,192,.18);
     }
 
-    .developer-card span{
+    .developer-card span {
       font-size:11px;
       letter-spacing:3px;
       font-weight:bold;
       color:#a9cbff;
     }
 
-    .developer-card strong{
+    .developer-card strong {
       font-size:23px;
     }
 
-    .developer-card small{
+    .developer-card small {
       font-size:14px;
       color:#e2edff;
     }
 
-    .footer-developer{
+    .footer-developer {
       font-size:22px;
       font-weight:bold;
       color:#fff !important;
       margin:10px 0 4px !important;
     }
 
-    .developer-credit{
+    .developer-credit {
       color:#6b7280;
       text-decoration:none;
       font-size:12px;
       transition:color .2s ease;
     }
 
-    .developer-credit:hover{
+    .developer-credit:hover {
       color:#3b82f6;
     }
 
-    /* =========================
-       RESPONSIVE
-    ========================= */
+    /* RESPONSIVE */
 
-    @media(max-width:800px){
-
-      .site-header{
+    @media(max-width:800px) {
+      .site-header {
         padding:0 5%;
         height:70px;
       }
 
-      .desktop-nav{
+      .desktop-nav {
         display:none;
       }
 
-      .menu-btn{
+      .menu-btn {
         display:block;
       }
 
-      .mobile-nav{
+      .mobile-nav {
         top:70px;
       }
 
-      .hero{
+      .hero {
         min-height:610px;
         padding:65px 20px 85px;
       }
 
-      .hero-brand{
+      .hero-brand {
         font-size:48px;
       }
 
-      .developer-hero strong{
+      .developer-hero strong {
         font-size:21px;
       }
 
-      .developer-hero{
+      .developer-hero {
         padding:14px 20px;
       }
 
-      .hero-brand span{
+      .hero-brand span {
         height:58px;
       }
 
-      .hero h1{
+      .hero h1 {
         font-size:16px;
         letter-spacing:4px;
         line-height:2;
       }
 
-      .hero p{
+      .hero p {
         font-size:16px;
       }
 
-      .section{
+      .section {
         padding:65px 6%;
       }
 
-      .section-title{
+      .section-title {
         font-size:34px;
       }
 
-      .categories{
+      .categories {
         grid-template-columns:repeat(2,1fr);
         gap:14px;
       }
 
-      .footer-grid{
+      .footer-grid {
         grid-template-columns:1fr;
         gap:25px;
       }
 
-      .footer-bottom{
+      .footer-bottom {
         flex-direction:column;
       }
-
     }
 
-    @media(max-width:480px){
-
-      .logo img{
+    @media(max-width:480px) {
+      .logo img {
         width:145px;
       }
 
-      .hero-brand{
+      .hero-brand {
         font-size:40px;
       }
 
-      .hero-brand span{
+      .hero-brand span {
         height:48px;
       }
 
-      .hero h1{
+      .hero h1 {
         font-size:14px;
         letter-spacing:3px;
       }
 
-      .primary-btn{
+      .primary-btn {
         padding:16px 34px;
       }
 
-      .quiz-shell{
+      .quiz-shell {
         padding:20px;
       }
 
-      .categories{
+      .categories {
         grid-template-columns:1fr;
       }
 
-      .section-title{
+      .section-title {
         font-size:29px;
       }
 
-      .konkou-section{
+      .konkou-section {
         padding:35px 5%;
       }
 
-      .konkou-icon{
+      .konkou-icon {
         width:55px;
         height:55px;
         margin-bottom:12px;
         font-size:25px;
       }
 
-      .konkou-section h2{
+      .konkou-section h2 {
         font-size:24px;
       }
 
-      .konkou-section p{
+      .konkou-section p {
         font-size:14px;
         line-height:1.45;
       }
 
-      .konkou-btn-section{
+      .konkou-btn-section {
         padding:10px 18px;
         font-size:13px;
       }
-
     }
-
   </style>
+
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c532e7bd-bac6-49b1-82a3-96c2414645a4"></script>
 </head>
 
@@ -989,92 +1081,37 @@
 
 <header class="site-header">
 
-  <a
-    class="logo"
-    href="#accueil"
-    aria-label="ExamQuiz accueil"
-  >
-    <img
-      src="logo.png"
-      alt="ExamQuiz Haiti"
-    >
+  <a class="logo" href="#accueil" aria-label="ExamQuiz accueil">
+    <img src="logo.png" alt="ExamQuiz Haiti">
   </a>
 
-  <!-- MENU ORDINATEUR -->
-
   <nav class="desktop-nav">
-
-    <a href="#accueil">
-      Accueil
-    </a>
-
-    <a href="#quiz">
-      Quiz
-    </a>
-
-    <a href="#categories">
-      Catégories
-    </a>
-
-    <a href="#apropos">
-      À propos
-    </a>
-
-    <a href="#contact">
-      Contact
-    </a>
-
+    <a href="#accueil">Accueil</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#categories">Catégories</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
   </nav>
 
-  <button
-    class="menu-btn"
-    id="menu-btn"
-    aria-label="Ouvrir le menu"
-  >
+  <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu">
     ☰
   </button>
 
-  <!-- MENU MOBILE -->
-
-  <nav
-    class="mobile-nav"
-    id="mobile-nav"
-  >
-
-    <a href="#accueil">
-      Accueil
-    </a>
-
-    <a href="#quiz">
-      Quiz
-    </a>
-
-    <a href="#categories">
-      Catégories
-    </a>
-
-    <a href="#apropos">
-      À propos
-    </a>
-
-    <a href="#contact">
-      Contact
-    </a>
-
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#accueil">Accueil</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#categories">Catégories</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
   </nav>
 
 </header>
 
 <main>
 
-  <!-- =========================
-       ACCUEIL
-  ========================= -->
+  <!-- ACCUEIL -->
 
-  <section
-    class="hero"
-    id="accueil"
-  >
+  <section class="hero" id="accueil">
 
     <div class="hero-content">
 
@@ -1094,23 +1131,13 @@
 
       <div class="developer-hero">
 
-        <span>
-          UNE CRÉATION DE
-        </span>
+        <span>UNE CRÉATION DE</span>
 
-        <strong>
-          Ing. Fawenbert Régis
-        </strong>
+        <strong>Ing. Fawenbert Régis</strong>
 
-        <small>
-          Développeur &amp; créateur d'ExamQuiz
-        </small>
+        <small>Développeur &amp; créateur d'ExamQuiz</small>
 
-        <button
-          class="bio-btn"
-          id="bio-open-btn"
-          type="button"
-        >
+        <button class="bio-btn" id="bio-open-btn" type="button">
           VOIR LA BIOGRAPHIE
         </button>
 
@@ -1120,14 +1147,9 @@
 
   </section>
 
-  <!-- =========================
-       À PROPOS / QUIZ
-  ========================= -->
+  <!-- À PROPOS / QUIZ -->
 
-  <section
-    class="section"
-    id="apropos"
-  >
+  <section class="section" id="apropos">
 
     <h2 class="section-title">
       Bienvenue à ExamQuiz
@@ -1139,18 +1161,13 @@
       et progressive.
     </p>
 
-    <div
-      class="quiz-shell landing-card"
-      id="quiz"
-    >
+    <div class="quiz-shell landing-card" id="quiz">
 
       <div class="quiz-icon">
         🎓
       </div>
 
-      <h2>
-        Apprends en jouant
-      </h2>
+      <h2>Apprends en jouant</h2>
 
       <p>
         Choisis ton niveau, réponds aux questions et débloque progressivement
@@ -1159,9 +1176,7 @@
 
       <div class="reassure">
 
-        <strong>
-          Pour les élèves :
-        </strong>
+        <strong>Pour les élèves :</strong>
 
         <br>
 
@@ -1176,14 +1191,9 @@
 
   </section>
 
-  <!-- =========================
-       CATÉGORIES
-  ========================= -->
+  <!-- CATÉGORIES -->
 
-  <section
-    class="section alt"
-    id="categories"
-  >
+  <section class="section alt" id="categories">
 
     <h2 class="section-title">
       Nos catégories
@@ -1197,49 +1207,36 @@
 
       <!-- SCIENCES -->
 
-      <a
-        href="biologie.html"
-        class="category"
-      >
+      <a href="biologie.html" class="category" data-number="01">
 
-        <div class="emoji">
-          
-        </div>
+        <div class="emoji" aria-hidden="true"></div>
 
-        <h3>
-          Sciences
-        </h3>
+        <h3>Sciences</h3>
 
         <p>
           Biologie, physique, chimie et sciences générales.
         </p>
 
+        <span class="category-action">Explorer</span>
+
       </a>
 
-      <!-- BACCALAURÉAT -->
+      <!-- JEU ÉDUCATIF -->
 
-      <a
-        href="baccalaureat.html"
-        class="category"
-        aria-label="Ouvrir la section Baccalauréat"
-      >
+      <a href="baccalaureat.html"
+         class="category"
+         aria-label="Ouvrir la section Jeu éducatif"
+         data-number="02">
 
-        <div class="emoji">
-          
-        </div>
+        <div class="emoji" aria-hidden="true"></div>
 
-        <h3>
-          jeu Educatif
-        </h3>
+        <h3>jeu Educatif</h3>
 
         <p>
           Révise en t'amusant avec des jeux basés sur les questions d'ExamQuiz
         </p>
 
-      </a>
-
-        <p>
-        </p>
+        <span class="category-action">Explorer</span>
 
       </a>
 
@@ -1247,9 +1244,7 @@
 
   </section>
 
-  <!-- =========================
-       KONKOU
-  ========================= -->
+  <!-- KONKOU -->
 
   <section class="konkou-section">
 
@@ -1259,9 +1254,7 @@
         🏆
       </div>
 
-      <h2>
-        Découvrez Konkou
-      </h2>
+      <h2>Découvrez Konkou</h2>
 
       <p>
         Envie de tester tes connaissances autrement ?
@@ -1274,12 +1267,10 @@
         aux différents concours.
       </p>
 
-      <a
-        href="https://konkouquizhaiti.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="konkou-btn-section"
-      >
+      <a href="https://konkouquizhaiti.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="konkou-btn-section">
         🏆 Découvrir Konkou
       </a>
 
@@ -1287,18 +1278,11 @@
 
   </section>
 
-  <!-- =========================
-       CONTACT
-  ========================= -->
+  <!-- CONTACT -->
 
-  <section
-    class="social-section"
-    id="contact"
-  >
+  <section class="social-section" id="contact">
 
-    <h2>
-      Contact
-    </h2>
+    <h2>Contact</h2>
 
     <p>
       Pour toute question, suggestion ou problème concernant ExamQuiz Haiti,
@@ -1308,86 +1292,44 @@
     <div class="contact-info">
 
       <p>
-
         📧
-        <strong>
-          Email :
-        </strong>
-
+        <strong>Email :</strong>
         <a href="mailto:regisfawen4@gmail.com">
           regisfawen4@gmail.com
         </a>
-
       </p>
 
       <p>
-
         📱
-        <strong>
-          Téléphone :
-        </strong>
-
+        <strong>Téléphone :</strong>
         <a href="tel:+15084055521">
           +1 508 405 5521
         </a>
-
       </p>
 
       <p>
-
         🎵
-        <strong>
-          TikTok :
-        </strong>
-
-        <a
-          href="https://www.tiktok.com/@examquizhaiti"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <strong>TikTok :</strong>
+        <a href="https://www.tiktok.com/@examquizhaiti"
+           target="_blank"
+           rel="noopener noreferrer">
           @examquizhaiti
         </a>
-
       </p>
 
     </div>
 
     <div class="socials">
 
-      <a
-        href="#"
-        aria-label="Facebook"
-      >
-        f
-      </a>
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="X">𝕏</a>
+      <a href="#" aria-label="Instagram">◎</a>
+      <a href="#" aria-label="YouTube">▶</a>
 
-      <a
-        href="#"
-        aria-label="X"
-      >
-        𝕏
-      </a>
-
-      <a
-        href="#"
-        aria-label="Instagram"
-      >
-        ◎
-      </a>
-
-      <a
-        href="#"
-        aria-label="YouTube"
-      >
-        ▶
-      </a>
-
-      <a
-        href="https://www.tiktok.com/@examquizhaiti"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="TikTok"
-      >
+      <a href="https://www.tiktok.com/@examquizhaiti"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="TikTok">
         ♪
       </a>
 
@@ -1397,9 +1339,7 @@
 
 </main>
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer>
 
@@ -1407,9 +1347,7 @@
 
     <div>
 
-      <h3>
-        À PROPOS DE NOUS
-      </h3>
+      <h3>À PROPOS DE NOUS</h3>
 
       <p>
         ExamQuiz est une plateforme éducative destinée à aider les élèves
@@ -1420,25 +1358,12 @@
 
     <div class="footer-links">
 
-      <h3>
-        MENU
-      </h3>
+      <h3>MENU</h3>
 
-      <a href="#quiz">
-        Quiz
-      </a>
-
-      <a href="#categories">
-        Catégories
-      </a>
-
-      <a href="#apropos">
-        À propos
-      </a>
-
-      <a href="#contact">
-        Contact
-      </a>
+      <a href="#quiz">Quiz</a>
+      <a href="#categories">Catégories</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
 
     </div>
 
@@ -1449,45 +1374,21 @@
     <div>
       © 2025 ExamQuiz • Tous droits réservés
       <br>
-      <a
-        href="https://fawenships.github.io/porfolio/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="developer-credit"
-      >
+
+      <a href="https://fawenships.github.io/porfolio/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="developer-credit">
         Fawenbert Régis · Développeur
       </a>
     </div>
 
     <div class="footer-socials">
 
-      <a
-        href="#"
-        aria-label="Facebook"
-      >
-        f
-      </a>
-
-      <a
-        href="#"
-        aria-label="Instagram"
-      >
-        ◎
-      </a>
-
-      <a
-        href="#"
-        aria-label="YouTube"
-      >
-        ▶
-      </a>
-
-      <a
-        href="#"
-        aria-label="TikTok"
-      >
-        ♪
-      </a>
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">◎</a>
+      <a href="#" aria-label="YouTube">▶</a>
+      <a href="#" aria-label="TikTok">♪</a>
 
     </div>
 
@@ -1495,22 +1396,15 @@
 
 </footer>
 
-<!-- =========================
-     BIOGRAPHIE
-========================= -->
+<!-- BIOGRAPHIE -->
 
-<div
-  class="bio-overlay"
-  id="bio-overlay"
->
+<div class="bio-overlay" id="bio-overlay">
 
   <div class="bio-modal">
 
-    <button
-      class="bio-close"
-      id="bio-close-btn"
-      aria-label="Fermer"
-    >
+    <button class="bio-close"
+            id="bio-close-btn"
+            aria-label="Fermer">
       ×
     </button>
 
@@ -1518,16 +1412,14 @@
       👨‍💻
     </div>
 
-    <h3>
-      Fawenbert Regis
-    </h3>
+    <h3>Fawenbert Regis</h3>
 
     <div class="bio-role">
       Étudiant | Développeur &amp; créateur de projets numériques
     </div>
 
     <p>
-      Je suis Fawenbert Regis, âgé de 19 ans, je suis codeur
+      Je suis Fawenbert Regis, âgé de 19 ans, je suis codeur.
       Passionné par l'informatique, la programmation et les nouvelles
       technologies, je m'intéresse particulièrement au développement web
       et à la création de solutions numériques innovantes.
@@ -1544,9 +1436,9 @@
       Parmi mes principaux projets figure ExamQuizHaiti, une plateforme
       éducative que j'ai conçue afin de permettre aux élèves de réviser
       leurs connaissances à travers des quiz interactifs, notamment dans
-      le cadre de la préparation au baccalauréat haïtien et autre . Mon objectif est
-      de contribuer à rendre l'apprentissage plus accessible, moderne et
-      interactif.
+      le cadre de la préparation au baccalauréat haïtien et autre.
+      Mon objectif est de contribuer à rendre l'apprentissage plus
+      accessible, moderne et interactif.
     </p>
 
     <p>
@@ -1558,10 +1450,10 @@
     </p>
 
     <p>
-      cette idees a pris naissance le 2 fevrier 2025 
-      A travers mes différents projets, je cherche continuellement à développer mes
-      compétences et à élargir mes connaissances dans le domaine
-      informatique.
+      Cette idée a pris naissance le 2 février 2025.
+      À travers mes différents projets, je cherche continuellement à
+      développer mes compétences et à élargir mes connaissances dans le
+      domaine informatique.
     </p>
 
     <p>
@@ -1572,8 +1464,9 @@
     </p>
 
     <p>
-      Pour moi, l'informatique est bien plus qu'un domaine d'études : c'est
-      un moyen de créer, d'innover et de transformer des idées en solutions.
+      Pour moi, l'informatique est bien plus qu'un domaine d'études :
+      c'est un moyen de créer, d'innover et de transformer des idées
+      en solutions.
     </p>
 
   </div>
@@ -1621,11 +1514,9 @@
     );
 
   const unlockedLevels =
-    new Set(
-      savedUnlockedLevels
-    );
+    new Set(savedUnlockedLevels);
 
-  function saveUnlockedLevels(){
+  function saveUnlockedLevels() {
 
     localStorage.setItem(
       'exam_quiz_unlocked_levels',
@@ -1649,7 +1540,7 @@
 
   const levelReward = 5;
 
-  function renderLanding(){
+  function renderLanding() {
 
     const container =
       document.getElementById(
@@ -1658,31 +1549,22 @@
 
     container.innerHTML = `
 
-      <div
-        style="margin:18px 0;font-weight:bold"
-      >
+      <div style="margin:18px 0;font-weight:bold">
         🪙 ${coins} pièces
       </div>
 
-      <button
-        class="start-btn"
-        id="start-btn"
-      >
+      <button class="start-btn" id="start-btn">
         DÉMARRER
       </button>
 
-      <button
-        class="install-btn"
-        id="install-btn"
-        disabled
-      >
+      <button class="install-btn"
+              id="install-btn"
+              disabled>
         INSTALLER L'APPLICATION
       </button>
 
-      <p
-        id="install-note"
-        style="color:#777;font-size:14px"
-      >
+      <p id="install-note"
+         style="color:#777;font-size:14px">
         Le bouton d'installation sera activé si
         le navigateur autorise l'installation.
       </p>
@@ -1694,17 +1576,14 @@
       .addEventListener(
         'click',
         () => {
-
           showLanding = false;
-
           render();
-
         }
       );
 
   }
 
-  function startQuiz(level){
+  function startQuiz(level) {
 
     const levelQuestions =
       selectQuestionsByLevel(
@@ -1712,13 +1591,11 @@
         level
       );
 
-    return createQuiz(
-      levelQuestions
-    );
+    return createQuiz(levelQuestions);
 
   }
 
-  function renderLevelSelection(){
+  function renderLevelSelection() {
 
     const container =
       document.getElementById(
@@ -1739,9 +1616,7 @@
         Choisissez un niveau :
       </div>
 
-      <div
-        style="margin-bottom:15px"
-      >
+      <div style="margin-bottom:15px">
         Vos pièces : 🪙 ${coins}
       </div>
 
@@ -1791,14 +1666,10 @@
           () => {
 
             selectedLevel =
-              Number(
-                button.dataset.level
-              );
+              Number(button.dataset.level);
 
             quiz =
-              startQuiz(
-                selectedLevel
-              );
+              startQuiz(selectedLevel);
 
             render();
 
@@ -1809,30 +1680,24 @@
 
   }
 
-  function render(){
+  function render() {
 
     const container =
       document.getElementById(
         'quiz-container'
       );
 
-    if(showLanding){
-
+    if(showLanding) {
       renderLanding();
-
       return;
-
     }
 
-    if(!quiz){
-
+    if(!quiz) {
       renderLevelSelection();
-
       return;
-
     }
 
-    if(quiz.failed){
+    if(quiz.failed) {
 
       const failedQuestion =
         getCurrentQuestion(quiz);
@@ -1865,17 +1730,11 @@
           Recommencez le niveau pour progresser.
         </div>
 
-        <button
-          class="restart-btn"
-          id="retry-btn"
-        >
+        <button class="restart-btn" id="retry-btn">
           RECOMMENCER
         </button>
 
-        <button
-          class="restart-btn"
-          id="back-btn"
-        >
+        <button class="restart-btn" id="back-btn">
           RETOUR AUX NIVEAUX
         </button>
 
@@ -1886,14 +1745,8 @@
         .addEventListener(
           'click',
           () => {
-
-            quiz =
-              startQuiz(
-                selectedLevel
-              );
-
+            quiz = startQuiz(selectedLevel);
             render();
-
           }
         );
 
@@ -1902,12 +1755,9 @@
         .addEventListener(
           'click',
           () => {
-
             selectedLevel = null;
             quiz = null;
-
             render();
-
           }
         );
 
@@ -1915,7 +1765,7 @@
 
     }
 
-    if(isFinished(quiz)){
+    if(isFinished(quiz)) {
 
       const nextLevel =
         selectedLevel + 1;
@@ -1929,11 +1779,9 @@
         canUnlock &&
         nextLevel <= totalLevels &&
         !unlockedLevels.has(nextLevel)
-      ){
+      ) {
 
-        unlockedLevels.add(
-          nextLevel
-        );
+        unlockedLevels.add(nextLevel);
 
         saveUnlockedLevels();
 
@@ -1980,10 +1828,8 @@
 
           : `
 
-            <div
-              class="badge"
-              style="background:#e99619"
-            >
+            <div class="badge"
+                 style="background:#e99619">
 
               Score nécessaire :
               ${unlockThreshold}/${quiz.questions.length}
@@ -1998,9 +1844,7 @@
 
           ? `
 
-            <div
-              style="margin-top:12px"
-            >
+            <div style="margin-top:12px">
               +${earned} pièces 🪙
             </div>
 
@@ -2009,16 +1853,11 @@
           : ''
         }
 
-        <div
-          style="margin-top:10px"
-        >
+        <div style="margin-top:10px">
           Total : 🪙 ${coins}
         </div>
 
-        <button
-          class="restart-btn"
-          id="restart-btn"
-        >
+        <button class="restart-btn" id="restart-btn">
           RETOUR AUX NIVEAUX
         </button>
 
@@ -2029,12 +1868,9 @@
         .addEventListener(
           'click',
           () => {
-
             selectedLevel = null;
             quiz = null;
-
             render();
-
           }
         );
 
@@ -2083,10 +1919,7 @@
           ${getAiHint(question)}
         </p>
 
-        <button
-          class="hint-btn"
-          id="hint-btn"
-        >
+        <button class="hint-btn" id="hint-btn">
           DEMANDER UN CONSEIL
         </button>
 
@@ -2103,9 +1936,7 @@
           () => {
 
             const selectedIndex =
-              Number(
-                button.dataset.index
-              );
+              Number(button.dataset.index);
 
             const feedback =
               document.getElementById(
@@ -2119,22 +1950,17 @@
               );
 
             const isCorrect =
-              selectedIndex ===
-              question.correctAnswer;
+              selectedIndex === question.correctAnswer;
 
-            if(!isCorrect){
+            if(!isCorrect) {
 
               quiz = {
                 ...quiz,
-                failed: true,
-                failedAnswer:
-                  selectedIndex
+                failed:true,
+                failedAnswer:selectedIndex
               };
 
-              setTimeout(
-                render,
-                500
-              );
+              setTimeout(render,500);
 
               return;
 
@@ -2146,10 +1972,7 @@
                 selectedIndex
               );
 
-            setTimeout(
-              render,
-              400
-            );
+            setTimeout(render,400);
 
           }
         );
@@ -2172,9 +1995,7 @@
 
   }
 
-  /* =========================
-     INSTALLATION PWA
-  ========================= */
+  /* INSTALLATION PWA */
 
   let deferredPrompt = null;
 
@@ -2187,16 +2008,12 @@
       deferredPrompt = event;
 
       const installBtn =
-        document.getElementById(
-          'install-btn'
-        );
+        document.getElementById('install-btn');
 
       const installNote =
-        document.getElementById(
-          'install-note'
-        );
+        document.getElementById('install-note');
 
-      if(installBtn){
+      if(installBtn) {
 
         installBtn.disabled = false;
 
@@ -2231,9 +2048,7 @@
     }
   );
 
-  /* =========================
-     MENU MOBILE
-  ========================= */
+  /* MENU MOBILE */
 
   document
     .getElementById('menu-btn')
@@ -2265,50 +2080,34 @@
 
     });
 
-  /* =========================
-     LANCEMENT DU QUIZ
-  ========================= */
+  /* LANCEMENT DU QUIZ */
 
   render();
 
-  /* =========================
-     BIOGRAPHIE
-  ========================= */
+  /* BIOGRAPHIE */
 
   const bioOverlay =
-    document.getElementById(
-      'bio-overlay'
-    );
+    document.getElementById('bio-overlay');
 
   const bioOpenBtn =
-    document.getElementById(
-      'bio-open-btn'
-    );
+    document.getElementById('bio-open-btn');
 
   const bioCloseBtn =
-    document.getElementById(
-      'bio-close-btn'
-    );
+    document.getElementById('bio-close-btn');
 
-  function openBio(){
+  function openBio() {
 
-    bioOverlay.classList.add(
-      'open'
-    );
+    bioOverlay.classList.add('open');
 
-    document.body.style.overflow =
-      'hidden';
+    document.body.style.overflow = 'hidden';
 
   }
 
-  function closeBio(){
+  function closeBio() {
 
-    bioOverlay.classList.remove(
-      'open'
-    );
+    bioOverlay.classList.remove('open');
 
-    document.body.style.overflow =
-      '';
+    document.body.style.overflow = '';
 
   }
 
@@ -2326,12 +2125,8 @@
     'click',
     event => {
 
-      if(
-        event.target === bioOverlay
-      ){
-
+      if(event.target === bioOverlay) {
         closeBio();
-
       }
 
     }
@@ -2344,39 +2139,29 @@
       if(
         event.key === 'Escape' &&
         bioOverlay.classList.contains('open')
-      ){
-
+      ) {
         closeBio();
-
       }
 
     }
   );
 
-  /* =========================
-     SERVICE WORKER
-  ========================= */
+  /* SERVICE WORKER */
 
-  if(
-    'serviceWorker' in navigator
-  ){
+  if('serviceWorker' in navigator) {
 
     window.addEventListener(
       'load',
       () => {
 
         navigator.serviceWorker
-          .register(
-            '/service-worker.js'
-          )
+          .register('/service-worker.js')
           .catch(
             error => {
-
               console.warn(
                 'Service worker registration failed:',
                 error
               );
-
             }
           );
 
