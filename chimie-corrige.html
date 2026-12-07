@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teste tes connaissances en chimie avec ExamQuiz Haiti.">
+  <title>Chimie | ExamQuiz Haiti</title>
+  <style>
+:root {
+  --ink: #24113f;
+  --purple: #4b2481;
+  --blue: #1764c0;
+  --bright-blue: #2f80ed;
+  --muted: #6d6878;
+  --line: #e8e4ef;
+  --surface: #ffffff;
+  --page: #f7f6fa;
+  --success: #16794b;
+  --danger: #b42318;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.topbar { height: 72px; padding: 0 max(5vw, 22px); display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -.3px; }
+.brand strong { color: var(--blue); }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: white; background: var(--ink); font-size: 12px; font-weight: 800; }
+.back-link, .text-button { color: var(--blue); text-decoration: none; font-size: 14px; font-weight: 650; }
+.container { width: min(1040px, 90%); margin: 0 auto; padding: 58px 0 70px; }
+.intro { text-align: center; }
+.eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.6px; margin: 0 0 13px; }
+h1 { font-size: clamp(36px, 5vw, 52px); letter-spacing: -1.8px; margin: 0; }
+.intro-copy { max-width: 570px; margin: 15px auto 36px; color: var(--muted); line-height: 1.7; }
+.level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; text-align: left; }
+.level-card { min-height: 235px; border: 1px solid var(--line); border-radius: 15px; padding: 23px; background: white; color: var(--ink); text-align: left; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.level-card:hover { transform: translateY(-4px); border-color: #b7a5d5; box-shadow: 0 12px 28px #24113f10; }
+.level-number { display: block; color: var(--blue); font-size: 12px; font-weight: 800; margin-bottom: 22px; }
+.level-title { display: block; font-size: 22px; font-weight: 750; margin-bottom: 8px; }
+.level-description, .level-meta { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.level-meta { margin-top: 12px; font-size: 12px; }
+.level-action { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; color: var(--blue); font-weight: 700; font-size: 13px; }
+.stats-strip { display: flex; justify-content: center; gap: clamp(25px, 7vw, 85px); margin: 38px 0 0; padding: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats-strip div { display: grid; gap: 5px; }
+.stats-strip strong { font-size: 22px; }
+.stats-strip span { color: var(--muted); font-size: 12px; }
+.hidden { display: none !important; }
+.quiz-panel, .result-panel { max-width: 760px; margin: 0 auto; }
+.quiz-topline, .progress-row, .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.text-button { border: 0; background: transparent; padding: 8px 0; }
+.level-badge { background: #eee8f7; color: var(--purple); padding: 8px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; }
+.progress-row { margin: 28px 0 10px; color: var(--muted); font-size: 13px; }
+.progress-track { height: 6px; background: #e9e5ef; border-radius: 20px; overflow: hidden; }
+.progress-fill { height: 100%; width: 20%; background: var(--blue); transition: width .2s; }
+.question-card { margin-top: 25px; padding: clamp(22px, 5vw, 38px); background: white; border: 1px solid var(--line); border-radius: 16px; }
+.question-card h2 { font-size: clamp(21px, 3vw, 28px); line-height: 1.4; margin: 0 0 25px; }
+.answers { display: grid; gap: 11px; }
+.answer-option { width: 100%; text-align: left; padding: 15px 17px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); line-height: 1.45; }
+.answer-option:hover:not(:disabled) { border-color: var(--blue); background: #f8fbff; }
+.answer-option:disabled { cursor: default; opacity: 1; }
+.answer-option.correct { border-color: #72c49b; background: #effaf4; color: var(--success); }
+.answer-option.incorrect { border-color: #e6a09b; background: #fff4f3; color: var(--danger); }
+.feedback { margin-top: 18px; padding: 14px 16px; border-radius: 9px; background: #f4f1f8; line-height: 1.5; font-size: 14px; }
+.primary-button, .secondary-button { border: 0; border-radius: 9px; padding: 13px 19px; font-weight: 700; }
+.primary-button { margin-top: 20px; background: var(--blue); color: white; }
+.primary-button:hover { background: #1255a4; }
+.secondary-button { margin-top: 20px; background: #eeeaf4; color: var(--ink); }
+.result-panel { text-align: center; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 45px 25px; }
+.result-score { color: var(--blue); font-size: 42px; font-weight: 800; margin: 18px 0 5px; }
+.result-detail, .muted { color: var(--muted); line-height: 1.6; }
+.result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.history-panel { margin-top: 55px; padding-top: 28px; border-top: 1px solid var(--line); }
+.section-heading h2 { font-size: 21px; margin: 0; }
+.history-list { display: grid; gap: 9px; margin-top: 18px; }
+.history-item { display: flex; justify-content: space-between; gap: 15px; background: white; border: 1px solid var(--line); padding: 14px 16px; border-radius: 10px; font-size: 13px; }
+.history-item strong { color: var(--blue); }
+.footer { text-align: center; color: var(--muted); border-top: 1px solid var(--line); padding: 22px; font-size: 12px; }
+.footer span { padding: 0 6px; }
+@media (max-width: 700px) {
+  .container { padding-top: 38px; }
+  .level-grid { grid-template-columns: 1fr; }
+  .level-card { min-height: 0; }
+  .level-number { margin-bottom: 12px; }
+  .stats-strip { gap: 15px; justify-content: space-around; padding: 18px 5px; }
+  .stats-strip strong { font-size: 19px; }
+  .stats-strip span { font-size: 10px; }
+  .section-heading { align-items: flex-start; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Retour à ExamQuiz Haiti">
+      <span class="brand-mark">EQ</span>
+      <span>ExamQuiz <strong>Haiti</strong></span>
+    </a>
+    <a class="back-link" href="index.html">← Retour au site</a>
+  </header>
+
+  <main class="container">
+    <section class="intro" id="home-screen">
+      <p class="eyebrow">CATÉGORIE • SCIENCES</p>
+      <h1>Chimie</h1>
+      <p class="intro-copy">Évalue tes connaissances, progresse à ton rythme et découvre ton niveau en chimie.</p>
+      <div class="level-grid">
+        <button class="level-card" data-level="debutant"><span class="level-number">01</span><span class="level-title">Débutant</span><span class="level-description">Les notions fondamentales</span><span class="level-meta">1 point par bonne réponse</span><span class="level-action">Commencer <span>→</span></span></button>
+        <button class="level-card" data-level="intermediaire"><span class="level-number">02</span><span class="level-title">Intermédiaire</span><span class="level-description">Approfondir ses connaissances</span><span class="level-meta">2 points par bonne réponse</span><span class="level-action">Commencer <span>→</span></span></button>
+        <button class="level-card" data-level="avance"><span class="level-number">03</span><span class="level-title">Avancé</span><span class="level-description">Des notions plus complexes</span><span class="level-meta">3 points par bonne réponse</span><span class="level-action">Commencer <span>→</span></span></button>
+      </div>
+      <div class="stats-strip">
+        <div><strong id="total-questions">61</strong><span>Questions préparées</span></div>
+        <div><strong>3</strong><span>Niveaux accessibles</span></div>
+        <div><strong>5</strong><span>Questions par partie</span></div>
+      </div>
+    </section>
+
+    <section class="quiz-panel hidden" id="quiz-screen" aria-live="polite">
+      <div class="quiz-topline"><button class="text-button" id="quit-quiz">← Niveaux</button><span class="level-badge" id="current-level">Débutant</span></div>
+      <div class="progress-row"><span id="question-counter">Question 1 sur 5</span><span id="score-counter">Score : 0</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-card">
+        <p class="eyebrow" id="question-category">CHIMIE</p>
+        <h2 id="question-text">Chargement de la question…</h2>
+        <div class="answers" id="answer-list"></div>
+        <div class="feedback hidden" id="feedback" role="status"></div>
+        <button class="primary-button hidden" id="next-question">Question suivante</button>
+      </div>
+    </section>
+
+    <section class="result-panel hidden" id="result-screen" aria-live="polite">
+      <p class="eyebrow">PARTIE TERMINÉE</p><h1 id="result-title">Résultat</h1>
+      <p class="result-score" id="result-score">0 point</p><p class="result-detail" id="result-detail"></p>
+      <div class="result-actions"><button class="primary-button" id="replay-level">Rejouer ce niveau</button><button class="secondary-button" id="back-to-levels">Choisir un autre niveau</button></div>
+    </section>
+
+    <section class="history-panel">
+      <div class="section-heading"><div><p class="eyebrow">TON PARCOURS</p><h2>Historique des résultats</h2></div><button class="text-button" id="clear-history">Effacer l’historique</button></div>
+      <div id="history-list" class="history-list"><p class="muted">Aucune partie terminée pour le moment.</p></div>
+    </section>
+  </main>
+  <footer class="footer">ExamQuiz Haiti <span>•</span> Apprendre, tester et progresser.</footer>
+
+  <script>
+  window.chimieNiveaux = {
+  "debutant": {
+    "title": "Niveau 1 — Débutant",
+    "pointsPerQuestion": 1,
+    "questions": [
+      {
+        "question": "Qu'est-ce que la chimie ?",
+        "options": [
+          "L'étude des astres.",
+          "La science qui étudie uniquement les êtres vivants.",
+          "L'étude des reliefs.",
+          "La science qui étudie la matière, ses propriétés et ses transformations."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle est la plus petite unité d'un élément qui en conserve les propriétés chimiques ?",
+        "options": [
+          "Le tissu.",
+          "La molécule d'eau.",
+          "L'atome.",
+          "La cellule."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle particule porte une charge électrique positive ?",
+        "options": [
+          "L'électron.",
+          "Le photon.",
+          "Le neutron.",
+          "Le proton."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle particule porte une charge électrique négative ?",
+        "options": [
+          "Le proton.",
+          "Le neutron.",
+          "L'électron.",
+          "Le noyau."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle particule est électriquement neutre ?",
+        "options": [
+          "Le proton.",
+          "L'électron.",
+          "L'ion.",
+          "Le neutron."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Où se trouve presque toute la masse d'un atome ?",
+        "options": [
+          "Dans les électrons.",
+          "Dans son enveloppe externe uniquement.",
+          "Dans les liaisons chimiques.",
+          "Dans son noyau."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le symbole chimique de l'oxygène ?",
+        "options": [
+          "Og.",
+          "Ox.",
+          "O.",
+          "Oy."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le symbole chimique de l'hydrogène ?",
+        "options": [
+          "Hy.",
+          "He.",
+          "H.",
+          "Hg."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle est la formule chimique de l'eau ?",
+        "options": [
+          "H₂O.",
+          "O₂.",
+          "CO₂.",
+          "NaCl."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le symbole du sodium ?",
+        "options": [
+          "So.",
+          "N.",
+          "Na.",
+          "S."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le pH d'une solution neutre à 25 °C ?",
+        "options": [
+          "14.",
+          "0.",
+          "10.",
+          "7."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Une solution dont le pH est inférieur à 7 est généralement…",
+        "options": [
+          "Toujours salée.",
+          "Neutre.",
+          "Basique.",
+          "Acide."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Une solution dont le pH est supérieur à 7 est généralement…",
+        "options": [
+          "Toujours pure.",
+          "Acide.",
+          "Basique.",
+          "Neutre."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel instrument sert à mesurer précisément le pH ?",
+        "options": [
+          "Une balance.",
+          "Un voltmètre.",
+          "Un thermomètre.",
+          "Un pH-mètre."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Comment appelle-t-on le passage de l'état liquide à l'état gazeux ?",
+        "options": [
+          "La vaporisation.",
+          "La fusion.",
+          "La condensation.",
+          "La solidification."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Comment appelle-t-on le passage de l'état solide à l'état liquide ?",
+        "options": [
+          "La liquéfaction.",
+          "La fusion.",
+          "La condensation.",
+          "La sublimation."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel mélange est homogène ?",
+        "options": [
+          "Du sable dans l'eau.",
+          "Du gravier et du sable.",
+          "De l'huile et de l'eau.",
+          "De l'eau salée bien dissoute."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle méthode permet de séparer un solide insoluble d'un liquide ?",
+        "options": [
+          "La fusion.",
+          "La distillation fractionnée uniquement.",
+          "La filtration.",
+          "La combustion."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel gaz est nécessaire à la combustion ordinaire ?",
+        "options": [
+          "Le dioxyde de carbone.",
+          "L'hélium.",
+          "Le diazote.",
+          "Le dioxygène."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le symbole chimique du fer ?",
+        "options": [
+          "Fe.",
+          "F.",
+          "Ir.",
+          "Fr."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      }
+    ]
+  },
+  "intermediaire": {
+    "title": "Niveau 2 — Intermédiaire",
+    "pointsPerQuestion": 2,
+    "questions": [
+      {
+        "question": "Combien de protons possède un atome de carbone-12 ?",
+        "options": [
+          "6.",
+          "8.",
+          "4.",
+          "12."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Que représente le numéro atomique d'un élément ?",
+        "options": [
+          "Le nombre de protons dans son noyau.",
+          "La masse de l'atome en grammes.",
+          "La somme des protons et électrons.",
+          "Le nombre de neutrons uniquement."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Que représente le nombre de masse d'un isotope ?",
+        "options": [
+          "Le nombre d'électrons de valence.",
+          "La charge totale de l'atome.",
+          "Le nombre de molécules.",
+          "La somme des protons et des neutrons."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Deux isotopes d'un même élément ont…",
+        "options": [
+          "Toujours la même masse.",
+          "Des symboles chimiques différents.",
+          "Le même nombre de protons et des nombres de neutrons différents.",
+          "Des nombres de protons différents."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle liaison implique le partage de paires d'électrons ?",
+        "options": [
+          "La liaison métallique uniquement.",
+          "La liaison covalente.",
+          "La liaison ionique uniquement.",
+          "La liaison hydrogène uniquement."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Comment se forme généralement une liaison ionique ?",
+        "options": [
+          "Par partage égal de protons.",
+          "Par disparition des électrons.",
+          "Par attraction entre ions de charges opposées.",
+          "Par fusion de deux noyaux."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle formule correspond au chlorure de sodium ?",
+        "options": [
+          "KCl₂.",
+          "HCl.",
+          "Na₂O.",
+          "NaCl."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle est la formule du dioxyde de carbone ?",
+        "options": [
+          "CO.",
+          "C₂O.",
+          "CO₂.",
+          "CaO."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Dans une réaction chimique équilibrée, qu'est-ce qui est conservé ?",
+        "options": [
+          "La couleur des substances.",
+          "Le nombre de molécules de chaque côté.",
+          "Le nombre d'atomes de chaque élément.",
+          "Le volume dans tous les cas."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel coefficient équilibre H₂ + O₂ → H₂O ?",
+        "options": [
+          "2H₂ + O₂ → 2H₂O.",
+          "H₂ + O₂ → H₂O₂.",
+          "H₂ + 2O₂ → H₂O.",
+          "2H₂ + 2O₂ → H₂O."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle unité mesure la quantité de matière ?",
+        "options": [
+          "Le pascal.",
+          "La mole.",
+          "Le kelvin.",
+          "Le litre uniquement."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle est la valeur approximative de la constante d'Avogadro ?",
+        "options": [
+          "6,02 × 10²³ mol⁻¹.",
+          "1,60 × 10⁻¹⁹ mol⁻¹.",
+          "9,81 mol⁻¹.",
+          "3,00 × 10⁸ mol⁻¹."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle relation définit la concentration molaire ?",
+        "options": [
+          "C = n / V.",
+          "C = m × V.",
+          "C = V / n².",
+          "C = n + V."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Que signifie une solution à 1 mol/L ?",
+        "options": [
+          "Elle contient 1 gramme de solvant par litre.",
+          "Elle contient toujours 1 mole d'eau.",
+          "Elle contient 1 mole de soluté par litre de solution.",
+          "Elle contient 1 litre de soluté."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle d'un catalyseur ?",
+        "options": [
+          "Augmenter toujours la quantité finale de produit.",
+          "Empêcher toute réaction.",
+          "Accélérer une réaction sans être consommé globalement.",
+          "Modifier les éléments chimiques présents."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Une réaction exothermique…",
+        "options": [
+          "Absorbe nécessairement toute la chaleur extérieure.",
+          "Ne produit aucun échange d'énergie.",
+          "Ne peut jamais être spontanée.",
+          "Libère de l'énergie thermique vers le milieu extérieur."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le nom de HCl en solution aqueuse ?",
+        "options": [
+          "Acide sulfurique.",
+          "Acide chlorhydrique.",
+          "Acide nitrique.",
+          "Acide carbonique."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle formule représente l'acide sulfurique ?",
+        "options": [
+          "H₂SO₄.",
+          "HCl.",
+          "HNO₃.",
+          "H₂CO₃."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel ion caractérise une solution basique en milieu aqueux ?",
+        "options": [
+          "L'ion chlorure Cl⁻ seul.",
+          "L'ion hydroxyde OH⁻.",
+          "L'électron libre.",
+          "L'ion sodium Na⁺ seul."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel procédé sépare des liquides miscibles selon leurs températures d'ébullition ?",
+        "options": [
+          "Le tamisage.",
+          "La filtration.",
+          "La décantation d'un solide.",
+          "La distillation."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      }
+    ]
+  },
+  "avance": {
+    "title": "Niveau 3 — Avancé",
+    "pointsPerQuestion": 3,
+    "questions": [
+      {
+        "question": "Quelle est la définition du nombre d'oxydation ?",
+        "options": [
+          "Le nombre de liaisons hydrogène seulement.",
+          "Le nombre total de molécules dans un récipient.",
+          "Une charge formelle attribuée aux atomes selon des règles conventionnelles.",
+          "La masse exacte d'un électron."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Dans une oxydation, une espèce chimique…",
+        "options": [
+          "Perd nécessairement des protons.",
+          "Gagne des électrons.",
+          "Perd des électrons.",
+          "Ne change jamais son nombre d'oxydation."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Dans une réduction, une espèce chimique…",
+        "options": [
+          "Libère obligatoirement du dioxygène.",
+          "Perd des électrons.",
+          "Gagne toujours des neutrons.",
+          "Gagne des électrons."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel est le nombre d'oxydation de l'oxygène dans la plupart de ses composés ?",
+        "options": [
+          "0 dans tous les cas.",
+          "−2.",
+          "−1 dans tous les cas.",
+          "+2."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel est le nombre d'oxydation de l'hydrogène dans la plupart des composés avec des non-métaux ?",
+        "options": [
+          "−2.",
+          "+1.",
+          "+3.",
+          "0."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle expression donne le pH d'une solution diluée ?",
+        "options": [
+          "pH = [H₃O⁺] × 10.",
+          "pH = −log₁₀[H₃O⁺].",
+          "pH = −[H₂O].",
+          "pH = log₁₀[OH⁻] uniquement."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "À 25 °C, quelle relation relie pH et pOH ?",
+        "options": [
+          "pH + pOH = 7.",
+          "pH − pOH = 14.",
+          "pH × pOH = 7.",
+          "pH + pOH = 14."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'un acide faible ?",
+        "options": [
+          "Un acide toujours très dilué.",
+          "Un acide sans hydrogène.",
+          "Un acide qui ne se dissocie que partiellement dans l'eau.",
+          "Un acide qui ne réagit jamais."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Que décrit la constante d'équilibre K ?",
+        "options": [
+          "La pression atmosphérique uniquement.",
+          "La position de l'équilibre d'une réaction à température donnée.",
+          "La vitesse instantanée uniquement.",
+          "La masse molaire des réactifs."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Selon le principe de Le Chatelier, un système à l'équilibre…",
+        "options": [
+          "Ne réagit jamais à une perturbation.",
+          "Augmente toujours la température.",
+          "Consomme toujours tous les réactifs.",
+          "Évolue de façon à s'opposer à une perturbation imposée."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle est l'unité usuelle de la vitesse de réaction en concentration ?",
+        "options": [
+          "kg·m⁻³ uniquement.",
+          "mol·s.",
+          "L·mol⁻¹.",
+          "mol·L⁻¹·s⁻¹."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle grandeur thermodynamique détermine la spontanéité à température et pression constantes ?",
+        "options": [
+          "La masse atomique.",
+          "La conductivité seule.",
+          "Le numéro atomique.",
+          "L'énergie libre de Gibbs ΔG."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Une réaction spontanée à température et pression constantes présente généralement…",
+        "options": [
+          "ΔG < 0.",
+          "Une enthalpie toujours nulle.",
+          "ΔG = +∞.",
+          "ΔG > 0."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel type d'hybridation est associé à une géométrie linéaire classique ?",
+        "options": [
+          "sp.",
+          "sp³.",
+          "d²sp³ dans tous les cas.",
+          "sp²."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle géométrie moléculaire prévoit le modèle VSEPR pour CH₄ ?",
+        "options": [
+          "Coudée.",
+          "Tétraédrique.",
+          "Plane carrée.",
+          "Linéaire."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle géométrie moléculaire possède NH₃ selon VSEPR ?",
+        "options": [
+          "Pyramidale trigonale.",
+          "Tétraédrique parfaitement symétrique.",
+          "Linéaire.",
+          "Plane trigonale."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel est le rôle d'un tampon chimique ?",
+        "options": [
+          "Limiter les variations de pH lors de petits ajouts d'acide ou de base.",
+          "Maintenir la température constante.",
+          "Accélérer toutes les réactions.",
+          "Éliminer tous les ions d'une solution."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "À l'équivalence d'un titrage acide-base, que signifie la situation ?",
+        "options": [
+          "Le pH vaut toujours 7.",
+          "Il ne reste aucun solvant.",
+          "La solution devient nécessairement solide.",
+          "Les réactifs ont été introduits dans les proportions stœchiométriques."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle loi relie pression et volume d'un gaz idéal à température constante ?",
+        "options": [
+          "La loi de Beer-Lambert.",
+          "La loi de Hess uniquement.",
+          "La loi de conservation de la charge uniquement.",
+          "La loi de Boyle-Mariotte : PV = constante."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle relation décrit l'état d'un gaz parfait ?",
+        "options": [
+          "P/T = nV.",
+          "PV = nRT.",
+          "PV = RT/n.",
+          "P = n + V + T."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel phénomène explique la formation d'un solide lors du mélange de certaines solutions ioniques ?",
+        "options": [
+          "La sublimation.",
+          "La polymérisation radicalaire toujours.",
+          "La distillation.",
+          "La précipitation."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      }
+    ]
+  }
+};
+  </script>
+  <script>
+/* Interface du quiz Chimie — ExamQuiz Haiti
+   Les questions de chimie sont intégrées directement dans cette page. */
+(() => {
+  "use strict";
+
+  const QUESTIONS_PER_GAME = 5;
+  const HISTORY_KEY = "examquiz_chimie_history_v1";
+  const LEVELS = {
+    debutant: { label: "Débutant", points: 1 },
+    intermediaire: { label: "Intermédiaire", points: 2 },
+    avance: { label: "Avancé", points: 3 }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const screens = {
+    home: $("home-screen"),
+    quiz: $("quiz-screen"),
+    result: $("result-screen")
+  };
+
+  let currentLevel = null;
+  let questions = [];
+  let questionIndex = 0;
+  let score = 0;
+  let correctAnswers = 0;
+  let answered = false;
+
+  function showScreen(name) {
+    Object.entries(screens).forEach(([key, element]) => {
+      element.classList.toggle("hidden", key !== name);
+    });
+    $("history-list").classList.toggle("hidden", name !== "home");
+    document.querySelector(".history-panel").classList.toggle("hidden", name !== "home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getLevelQuestions(level) {
+    const source = window.chimieNiveaux?.[level];
+    if (!source || !Array.isArray(source.questions)) return [];
+    return source.questions;
+  }
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startLevel(level) {
+    const bank = getLevelQuestions(level);
+    if (bank.length < QUESTIONS_PER_GAME) {
+      alert("Les questions de ce niveau ne sont pas encore chargées. Vérifie la banque de questions intégrée à cette page.");
+      return;
+    }
+    currentLevel = level;
+    questions = shuffle(bank).slice(0, QUESTIONS_PER_GAME);
+    questionIndex = 0;
+    score = 0;
+    correctAnswers = 0;
+    $("current-level").textContent = LEVELS[level].label;
+    $("score-counter").textContent = "Score : 0";
+    showScreen("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const q = questions[questionIndex];
+    $("question-counter").textContent = `Question ${questionIndex + 1} sur ${QUESTIONS_PER_GAME}`;
+    $("progress-fill").style.width = `${((questionIndex + 1) / QUESTIONS_PER_GAME) * 100}%`;
+    $("question-text").textContent = q.question || q.enonce || "Question indisponible";
+    $("question-category").textContent = q.categorie || "CHIMIE";
+    $("feedback").classList.add("hidden");
+    $("next-question").classList.add("hidden");
+    $("next-question").textContent = questionIndex === QUESTIONS_PER_GAME - 1 ? "Voir mon résultat" : "Question suivante";
+
+    const answerList = $("answer-list");
+    answerList.replaceChildren();
+    const choices = q.options || q.choix || q.reponses;
+    if (!Array.isArray(choices) || choices.length < 2) {
+      answerList.textContent = "Format des réponses non reconnu dans le fichier de questions.";
+      return;
+    }
+    choices.forEach((choice, index) => {
+      const button = document.createElement("button");
+      button.className = "answer-option";
+      button.type = "button";
+      button.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+      button.addEventListener("click", () => chooseAnswer(index, button));
+      answerList.appendChild(button);
+    });
+  }
+
+  function getCorrectIndex(q) {
+    if (Number.isInteger(q.correctIndex)) return q.correctIndex;
+    if (Number.isInteger(q.bonneReponseIndex)) return q.bonneReponseIndex;
+    if (Number.isInteger(q.reponseIndex)) return q.reponseIndex;
+    const answer = q.answer ?? q.reponse ?? q.bonneReponse ?? q.correctAnswer;
+    const choices = q.options || q.choix || q.reponses || [];
+    if (typeof answer === "string") return choices.findIndex(x => String(x).trim().toLowerCase() === answer.trim().toLowerCase());
+    return -1;
+  }
+
+  function chooseAnswer(selectedIndex, selectedButton) {
+    if (answered) return;
+    answered = true;
+    const q = questions[questionIndex];
+    const correctIndex = getCorrectIndex(q);
+    const buttons = [...$("answer-list").querySelectorAll("button")];
+    buttons.forEach((button, index) => {
+      button.disabled = true;
+      if (index === correctIndex) button.classList.add("correct");
+    });
+
+    const isCorrect = selectedIndex === correctIndex && correctIndex >= 0;
+    if (isCorrect) {
+      correctAnswers++;
+      score += LEVELS[currentLevel].points;
+      selectedButton.classList.add("correct");
+      $("feedback").textContent = `Bonne réponse ! +${LEVELS[currentLevel].points} point${LEVELS[currentLevel].points > 1 ? "s" : ""}.`;
+    } else {
+      selectedButton.classList.add("incorrect");
+      const correctText = correctIndex >= 0 ? buttons[correctIndex]?.textContent : null;
+      $("feedback").textContent = correctText ? `Réponse incorrecte. Bonne réponse : ${correctText}` : "Réponse incorrecte. La bonne réponse n'est pas renseignée dans la banque de questions.";
+    }
+    $("score-counter").textContent = `Score : ${score}`;
+    $("feedback").classList.remove("hidden");
+    $("next-question").classList.remove("hidden");
+  }
+
+  function finishLevel() {
+    const maxScore = QUESTIONS_PER_GAME * LEVELS[currentLevel].points;
+    const record = {
+      level: currentLevel,
+      label: LEVELS[currentLevel].label,
+      score,
+      maxScore,
+      correct: correctAnswers,
+      total: QUESTIONS_PER_GAME,
+      date: new Date().toISOString()
+    };
+    const history = readHistory();
+    history.unshift(record);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+    $("result-title").textContent = `${correctAnswers} bonne${correctAnswers > 1 ? "s" : ""} réponse${correctAnswers > 1 ? "s" : ""} sur ${QUESTIONS_PER_GAME}`;
+    $("result-score").textContent = `${score} / ${maxScore} points`;
+    $("result-detail").textContent = `Niveau ${LEVELS[currentLevel].label}. Ton résultat est enregistré dans l’historique de Chimie.`;
+    showScreen("result");
+  }
+
+  function readHistory() {
+    try {
+      const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  }
+
+  function renderHistory() {
+    const history = readHistory();
+    const list = $("history-list");
+    list.replaceChildren();
+    if (!history.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "Aucune partie terminée pour le moment.";
+      list.appendChild(empty);
+      return;
+    }
+    history.slice(0, 8).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      const date = new Date(item.date).toLocaleDateString("fr-FR");
+      const label = document.createElement("span");
+      label.textContent = `${item.label} · ${item.correct}/${item.total} bonnes réponses · ${date}`;
+      const scoreLabel = document.createElement("strong");
+      scoreLabel.textContent = `${item.score}/${item.maxScore} pts`;
+      row.append(label, scoreLabel);
+      list.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll("[data-level]").forEach(button => {
+    button.addEventListener("click", () => startLevel(button.dataset.level));
+  });
+  $("quit-quiz").addEventListener("click", () => { showScreen("home"); renderHistory(); });
+  $("next-question").addEventListener("click", () => {
+    if (!answered) return;
+    if (questionIndex < QUESTIONS_PER_GAME - 1) {
+      questionIndex++;
+      renderQuestion();
+    } else finishLevel();
+  });
+  $("replay-level").addEventListener("click", () => startLevel(currentLevel));
+  $("back-to-levels").addEventListener("click", () => { showScreen("home"); renderHistory(); });
+  $("clear-history").addEventListener("click", () => {
+    if (confirm("Veux-tu vraiment effacer l’historique des résultats de Chimie ?")) {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+    }
+  });
+
+  $("total-questions").textContent = Object.values(window.chimieNiveaux || {})
+    .reduce((sum, level) => sum + (Array.isArray(level.questions) ? level.questions.length : 0), 0) || "61";
+  renderHistory();
+})();
+
+  </script>
+</body>
+</html>
