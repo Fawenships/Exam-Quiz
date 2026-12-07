@@ -1,950 +1,1698 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<meta
-  name="theme-color"
-  content="#24113f"
->
-
-<title>Sciences NS4 — ExamQuiz Haiti</title>
-
-<meta
-  name="description"
-  content="Questions et réponses de biologie, géologie, chimie, anglais et mathématiques niveau NS4 sur ExamQuiz Haiti."
->
-
-<style>
-
-*{
-  box-sizing:border-box;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teste tes connaissances en biologie avec ExamQuiz Haiti.">
+  <title>Biologie | ExamQuiz Haiti</title>
+  <style>
+:root {
+  --ink: #24113f;
+  --purple: #4b2481;
+  --blue: #1764c0;
+  --bright-blue: #2f80ed;
+  --muted: #6d6878;
+  --line: #e8e4ef;
+  --surface: #ffffff;
+  --page: #f7f6fa;
+  --success: #16794b;
+  --danger: #b42318;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.topbar { height: 72px; padding: 0 max(5vw, 22px); display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -.3px; }
+.brand strong { color: var(--blue); }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: white; background: var(--ink); font-size: 12px; font-weight: 800; }
+.back-link, .text-button { color: var(--blue); text-decoration: none; font-size: 14px; font-weight: 650; }
+.container { width: min(1040px, 90%); margin: 0 auto; padding: 58px 0 70px; }
+.intro { text-align: center; }
+.eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.6px; margin: 0 0 13px; }
+h1 { font-size: clamp(36px, 5vw, 52px); letter-spacing: -1.8px; margin: 0; }
+.intro-copy { max-width: 570px; margin: 15px auto 36px; color: var(--muted); line-height: 1.7; }
+.level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; text-align: left; }
+.level-card { min-height: 235px; border: 1px solid var(--line); border-radius: 15px; padding: 23px; background: white; color: var(--ink); text-align: left; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.level-card:hover { transform: translateY(-4px); border-color: #b7a5d5; box-shadow: 0 12px 28px #24113f10; }
+.level-number { display: block; color: var(--blue); font-size: 12px; font-weight: 800; margin-bottom: 22px; }
+.level-title { display: block; font-size: 22px; font-weight: 750; margin-bottom: 8px; }
+.level-description, .level-meta { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.level-meta { margin-top: 12px; font-size: 12px; }
+.level-action { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; color: var(--blue); font-weight: 700; font-size: 13px; }
+.stats-strip { display: flex; justify-content: center; gap: clamp(25px, 7vw, 85px); margin: 38px 0 0; padding: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats-strip div { display: grid; gap: 5px; }
+.stats-strip strong { font-size: 22px; }
+.stats-strip span { color: var(--muted); font-size: 12px; }
+.hidden { display: none !important; }
+.quiz-panel, .result-panel { max-width: 760px; margin: 0 auto; }
+.quiz-topline, .progress-row, .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.text-button { border: 0; background: transparent; padding: 8px 0; }
+.level-badge { background: #eee8f7; color: var(--purple); padding: 8px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; }
+.progress-row { margin: 28px 0 10px; color: var(--muted); font-size: 13px; }
+.progress-track { height: 6px; background: #e9e5ef; border-radius: 20px; overflow: hidden; }
+.progress-fill { height: 100%; width: 20%; background: var(--blue); transition: width .2s; }
+.question-card { margin-top: 25px; padding: clamp(22px, 5vw, 38px); background: white; border: 1px solid var(--line); border-radius: 16px; }
+.question-card h2 { font-size: clamp(21px, 3vw, 28px); line-height: 1.4; margin: 0 0 25px; }
+.answers { display: grid; gap: 11px; }
+.answer-option { width: 100%; text-align: left; padding: 15px 17px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); line-height: 1.45; }
+.answer-option:hover:not(:disabled) { border-color: var(--blue); background: #f8fbff; }
+.answer-option:disabled { cursor: default; opacity: 1; }
+.answer-option.correct { border-color: #72c49b; background: #effaf4; color: var(--success); }
+.answer-option.incorrect { border-color: #e6a09b; background: #fff4f3; color: var(--danger); }
+.feedback { margin-top: 18px; padding: 14px 16px; border-radius: 9px; background: #f4f1f8; line-height: 1.5; font-size: 14px; }
+.primary-button, .secondary-button { border: 0; border-radius: 9px; padding: 13px 19px; font-weight: 700; }
+.primary-button { margin-top: 20px; background: var(--blue); color: white; }
+.primary-button:hover { background: #1255a4; }
+.secondary-button { margin-top: 20px; background: #eeeaf4; color: var(--ink); }
+.result-panel { text-align: center; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 45px 25px; }
+.result-score { color: var(--blue); font-size: 42px; font-weight: 800; margin: 18px 0 5px; }
+.result-detail, .muted { color: var(--muted); line-height: 1.6; }
+.result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.history-panel { margin-top: 55px; padding-top: 28px; border-top: 1px solid var(--line); }
+.section-heading h2 { font-size: 21px; margin: 0; }
+.history-list { display: grid; gap: 9px; margin-top: 18px; }
+.history-item { display: flex; justify-content: space-between; gap: 15px; background: white; border: 1px solid var(--line); padding: 14px 16px; border-radius: 10px; font-size: 13px; }
+.history-item strong { color: var(--blue); }
+.footer { text-align: center; color: var(--muted); border-top: 1px solid var(--line); padding: 22px; font-size: 12px; }
+.footer span { padding: 0 6px; }
+@media (max-width: 700px) {
+  .container { padding-top: 38px; }
+  .level-grid { grid-template-columns: 1fr; }
+  .level-card { min-height: 0; }
+  .level-number { margin-bottom: 12px; }
+  .stats-strip { gap: 15px; justify-content: space-around; padding: 18px 5px; }
+  .stats-strip strong { font-size: 19px; }
+  .stats-strip span { font-size: 10px; }
+  .section-heading { align-items: flex-start; }
 }
 
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f5f3f8;
-  color:#222;
-}
-
-/* HEADER */
-
-header{
-  background:#24113f;
-  color:white;
-  padding:14px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  box-shadow:0 3px 10px rgba(0,0,0,.15);
-}
-
-.logo-link{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  text-decoration:none;
-  color:white;
-  font-weight:bold;
-  font-size:20px;
-}
-
-.logo-link img{
-  width:42px;
-  height:42px;
-  object-fit:contain;
-  border-radius:10px;
-}
-
-/* BOUTON RETOUR À L'ACCUEIL */
-
-.home-btn{
-  display:block;
-  width:max-content;
-  margin:20px auto 0;
-  padding:12px 20px;
-  background:#24113f;
-  color:white;
-  text-decoration:none;
-  border-radius:10px;
-  font-weight:bold;
-  transition:.2s;
-}
-
-.home-btn:hover{
-  opacity:.9;
-  transform:translateY(-2px);
-}
-
-/* HERO */
-
-.hero{
-  text-align:center;
-  padding:45px 20px 30px;
-}
-
-.hero h1{
-  margin:0;
-  color:#24113f;
-  font-size:34px;
-}
-
-.hero p{
-  margin-top:12px;
-  color:#666;
-  font-size:17px;
-}
-
-/* CATEGORIES */
-
-.categories{
-  width:min(1100px,92%);
-  margin:20px auto 50px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-
-.category-btn{
-  border:none;
-  border-radius:18px;
-  padding:28px 20px;
-  min-height:150px;
-  cursor:pointer;
-  background:white;
-  box-shadow:0 5px 18px rgba(0,0,0,.08);
-  transition:.2s;
-  font-size:18px;
-  font-weight:bold;
-  color:#24113f;
-}
-
-.category-btn:hover{
-  transform:translateY(-4px);
-  box-shadow:0 9px 25px rgba(0,0,0,.14);
-}
-
-.category-icon{
-  display:block;
-  font-size:45px;
-  margin-bottom:12px;
-}
-
-/* QUESTIONS PAGE */
-
-#questions-page{
-  display:none;
-  width:min(950px,92%);
-  margin:25px auto 50px;
-}
-
-/* QUESTIONS HEADER */
-
-.questions-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:25px;
-}
-
-.questions-header h2{
-  margin:0;
-  color:#24113f;
-  font-size:28px;
-}
-
-/* BOUTON RETOUR AUX CATÉGORIES */
-
-#backBtn{
-  border:none;
-  background:#24113f;
-  color:white;
-  padding:12px 18px;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:bold;
-  font-size:15px;
-  transition:.2s;
-}
-
-#backBtn:hover{
-  opacity:.9;
-  transform:translateY(-2px);
-}
-
-/* QUESTION CARD */
-
-.question-card{
-  background:white;
-  border-radius:16px;
-  padding:22px;
-  margin-bottom:20px;
-  box-shadow:0 5px 18px rgba(0,0,0,.08);
-}
-
-.question-number{
-  display:inline-block;
-  background:#24113f;
-  color:white;
-  padding:7px 12px;
-  border-radius:8px;
-  font-size:14px;
-  font-weight:bold;
-  margin-bottom:15px;
-}
-
-.question-text{
-  font-size:18px;
-  font-weight:bold;
-  line-height:1.6;
-}
-
-/* RÉSOLUTION */
-
-.solution{
-  background:#fff8e6;
-  border-radius:12px;
-  padding:18px;
-  margin-top:18px;
-  line-height:1.8;
-  border-left:4px solid #f0a500;
-}
-
-.solution strong{
-  display:block;
-  margin-bottom:10px;
-  font-size:17px;
-}
-
-.solution-steps{
-  white-space:normal;
-  color:#333;
-}
-
-/* RÉPONSE */
-
-.answer{
-  background:#f1f6ff;
-  border-radius:10px;
-  padding:18px;
-  margin-top:15px;
-  line-height:1.7;
-  border-left:4px solid #1764c0;
-}
-
-.answer strong{
-  color:#1764c0;
-}
-
-/* EMPTY */
-
-.empty{
-  background:white;
-  padding:35px;
-  border-radius:15px;
-  text-align:center;
-  box-shadow:0 5px 18px rgba(0,0,0,.08);
-}
-
-.empty h3{
-  color:#24113f;
-}
-
-/* FOOTER */
-
-footer{
-  text-align:center;
-  padding:25px 15px;
-  color:#777;
-  font-size:14px;
-}
-
-/* MOBILE */
-
-@media(max-width:750px){
-
-  .categories{
-    grid-template-columns:1fr;
-  }
-
-  .hero h1{
-    font-size:28px;
-  }
-
-  .home-btn{
-    width:92%;
-    text-align:center;
-  }
-
-  .questions-header{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  #backBtn{
-    width:100%;
-    order:2;
-  }
-
-  .questions-header h2{
-    text-align:center;
-    order:1;
-  }
-
-}
-
-</style>
-
+  </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-
-<header>
-
-  <a
-    href="index.html"
-    class="logo-link"
-  >
-
-    <img
-      src="logo.png"
-      alt="ExamQuiz Haiti"
-    >
-
-    <span>ExamQuiz Haiti</span>
-
-  </a>
-
-</header>
-
-
-<!-- RETOUR À L'ACCUEIL -->
-
-<a
-  href="index.html"
-  class="home-btn"
->
-  ← Retour à l'accueil
-</a>
-
-
-<!-- HERO -->
-
-<section class="hero">
-
-  <h1>🔬 Sciences NS4</h1>
-
-  <p>
-    Révise tes matières avec des questions,
-    réponses et résolutions détaillées.
-  </p>
-
-</section>
-
-
-<!-- CATÉGORIES -->
-
-<section
-  class="categories"
-  id="categories"
->
-
-  <button
-    class="category-btn"
-    id="biologyBtn"
-  >
-
-    <span class="category-icon">🧬</span>
-
-    Biologie
-
-  </button>
-
-
-  <button
-    class="category-btn"
-    id="geologyBtn"
-  >
-
-    <span class="category-icon">🌍</span>
-
-    Géologie
-
-  </button>
-
-
-  <button
-    class="category-btn"
-    id="chemistryBtn"
-  >
-
-    <span class="category-icon">⚗️</span>
-
-    Chimie
-
-  </button>
-
-
-  <button
-    class="category-btn"
-    id="anglaisBtn"
-  >
-
-    <span class="category-icon">🇬🇧</span>
-
-    Anglais
-
-  </button>
-
-
-  <button
-    class="category-btn"
-    id="mathematiquesBtn"
-  >
-
-    <span class="category-icon">➗</span>
-
-    Mathématiques
-
-  </button>
-
-  <button
-    class="category-btn"
-    id="physiqueBtn"
-  >
-
-    <span class="category-icon">⚡</span>
-
-    Physique
-
-  </button>
-
-</section>
-
-
-<!-- PAGE QUESTIONS -->
-
-<section id="questions-page">
-
-  <div class="questions-header">
-
-    <button id="backBtn">
-      ← Retour aux catégories
-    </button>
-
-    <h2 id="title">
-      Questions
-    </h2>
-
-  </div>
-
-
-  <div id="questions"></div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-  © 2025 ExamQuiz •
-  Développé par Ing. Fawenbert Régis
-
-</footer>
-
-
-<script type="module">
-
-/* ============================= */
-/* VARIABLES */
-/* ============================= */
-
-const categories =
-  document.getElementById("categories");
-
-const questionsPage =
-  document.getElementById("questions-page");
-
-const questionsContainer =
-  document.getElementById("questions");
-
-const title =
-  document.getElementById("title");
-
-const backBtn =
-  document.getElementById("backBtn");
-
-const biologyBtn =
-  document.getElementById("biologyBtn");
-
-const geologyBtn =
-  document.getElementById("geologyBtn");
-
-const chemistryBtn =
-  document.getElementById("chemistryBtn");
-
-const anglaisBtn =
-  document.getElementById("anglaisBtn");
-
-const mathematiquesBtn =
-  document.getElementById("mathematiquesBtn");
-
-const physiqueBtn =
-  document.getElementById("physiqueBtn");
-
-
-/* ============================= */
-/* VARIABLES QUESTIONS */
-/* ============================= */
-
-let biologieQuestions = [];
-
-let geologieQuestions = [];
-
-let chimieQuestions = [];
-
-let anglaisQuestions = [];
-
-let mathematiquesQuestions = [];
-
-let physiqueQuestions = [];
-
-
-/* ============================= */
-/* CHARGEMENT BIOLOGIE */
-/* ============================= */
-
-try{
-
-  const module =
-    await import("./src/biologieQuestions.js");
-
-  biologieQuestions =
-    module.biologieQuestions || [];
-
-}catch(error){
-
-  console.error(
-    "Erreur chargement Biologie :",
-    error
-  );
-
-}
-
-
-/* ============================= */
-/* CHARGEMENT GÉOLOGIE */
-/* ============================= */
-
-try{
-
-  const module =
-    await import("./src/geologieQuestions.js");
-
-  geologieQuestions =
-    module.geologieQuestions || [];
-
-}catch(error){
-
-  console.error(
-    "Erreur chargement Géologie :",
-    error
-  );
-
-}
-
-
-/* ============================= */
-/* CHARGEMENT CHIMIE */
-/* ============================= */
-
-try{
-
-  const module =
-    await import("./src/chimieQuestions.js");
-
-  chimieQuestions =
-    module.chimieQuestions || [];
-
-}catch(error){
-
-  console.error(
-    "Erreur chargement Chimie :",
-    error
-  );
-
-}
-
-
-/* ============================= */
-/* CHARGEMENT ANGLAIS */
-/* ============================= */
-
-try{
-
-  const module =
-    await import("./src/anglaisQuestions.js");
-
-  anglaisQuestions =
-    module.anglaisQuestions || [];
-
-}catch(error){
-
-  console.error(
-    "Erreur chargement Anglais :",
-    error
-  );
-
-}
-
-
-/* ============================= */
-/* CHARGEMENT MATHÉMATIQUES */
-/* ============================= */
-
-try{
-
-  const module =
-    await import("./src/mathematiquesQuestions.js");
-
-  mathematiquesQuestions =
-    module.mathematiquesQuestions || [];
-
-}catch(error){
-
-  console.error(
-    "Erreur chargement Mathématiques :",
-    error
-  );
-
-}
-
-
-/* ============================= */
-/* CHARGEMENT PHYSIQUE */
-/* ============================= */
-
-try{
-
-  const module =
-    await import("./src/physiqueQuestions.js");
-
-  physiqueQuestions =
-    module.physiqueQuestions || [];
-
-}catch(error){
-
-  console.error(
-    "Erreur chargement Physique :",
-    error
-  );
-
-}
-
-
-/* ============================= */
-/* AFFICHER LES QUESTIONS */
-/* ============================= */
-
-function afficherQuestions(liste, nom){
-
-  categories.style.display =
-    "none";
-
-  questionsPage.style.display =
-    "block";
-
-  title.textContent =
-    nom;
-
-  questionsContainer.innerHTML =
-    "";
-
-
-  /* SI AUCUNE QUESTION */
-
-  if(
-    !Array.isArray(liste) ||
-    liste.length === 0
-  ){
-
-    questionsContainer.innerHTML = `
-
-      <div class="empty">
-
-        <h3>
-          Aucune question trouvée
-        </h3>
-
-        <p>
-          Le fichier de cette matière
-          est vide ou n'a pas pu être chargé.
-        </p>
-
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Retour à ExamQuiz Haiti">
+      <span class="brand-mark">EQ</span>
+      <span>ExamQuiz <strong>Haiti</strong></span>
+    </a>
+    <a class="back-link" href="index.html">← Retour au site</a>
+  </header>
+
+  <main class="container">
+    <section class="intro" id="home-screen">
+      <p class="eyebrow">CATÉGORIE • SCIENCES</p>
+      <h1>Biologie</h1>
+      <p class="intro-copy">Évalue tes connaissances, progresse à ton rythme et découvre ton niveau en biologie.</p>
+      <div class="level-grid">
+        <button class="level-card" data-level="debutant"><span class="level-number">01</span><span class="level-title">Débutant</span><span class="level-description">Les notions fondamentales</span><span class="level-meta">1 point par bonne réponse</span><span class="level-action">Commencer <span>→</span></span></button>
+        <button class="level-card" data-level="intermediaire"><span class="level-number">02</span><span class="level-title">Intermédiaire</span><span class="level-description">Approfondir ses connaissances</span><span class="level-meta">2 points par bonne réponse</span><span class="level-action">Commencer <span>→</span></span></button>
+        <button class="level-card" data-level="avance"><span class="level-number">03</span><span class="level-title">Avancé</span><span class="level-description">Des notions plus complexes</span><span class="level-meta">3 points par bonne réponse</span><span class="level-action">Commencer <span>→</span></span></button>
       </div>
-
-    `;
-
-    return;
-
-  }
-
-
-  /* AFFICHAGE */
-
-  liste.forEach((item,index)=>{
-
-    const question =
-      item.question ??
-      item.Question ??
-      item.q ??
-      "";
-
-
-    const answer =
-      item.answer ??
-      item.reponse ??
-      item.response ??
-      item.r ??
-      item.answerText ??
-      "";
-
-
-    const solution =
-      item.solution ??
-      item.resolution ??
-      item.correction ??
-      "";
-
-
-    const card =
-      document.createElement("div");
-
-    card.className =
-      "question-card";
-
-
-    card.innerHTML = `
-
-      <div class="question-number">
-
-        Question ${index + 1}
-
+      <div class="stats-strip">
+        <div><strong id="total-questions">120</strong><span>Questions préparées</span></div>
+        <div><strong>3</strong><span>Niveaux accessibles</span></div>
+        <div><strong>5</strong><span>Questions par partie</span></div>
       </div>
+    </section>
 
-
-      <div class="question-text">
-
-        ${question}
-
+    <section class="quiz-panel hidden" id="quiz-screen" aria-live="polite">
+      <div class="quiz-topline"><button class="text-button" id="quit-quiz">← Niveaux</button><span class="level-badge" id="current-level">Débutant</span></div>
+      <div class="progress-row"><span id="question-counter">Question 1 sur 5</span><span id="score-counter">Score : 0</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-card">
+        <p class="eyebrow" id="question-category">BIOLOGIE</p>
+        <h2 id="question-text">Chargement de la question…</h2>
+        <div class="answers" id="answer-list"></div>
+        <div class="feedback hidden" id="feedback" role="status"></div>
+        <button class="primary-button hidden" id="next-question">Question suivante</button>
       </div>
+    </section>
 
+    <section class="result-panel hidden" id="result-screen" aria-live="polite">
+      <p class="eyebrow">PARTIE TERMINÉE</p><h1 id="result-title">Résultat</h1>
+      <p class="result-score" id="result-score">0 point</p><p class="result-detail" id="result-detail"></p>
+      <div class="result-actions"><button class="primary-button" id="replay-level">Rejouer ce niveau</button><button class="secondary-button" id="back-to-levels">Choisir un autre niveau</button></div>
+    </section>
 
-      ${
-        solution
-        ?
-        `
-        <div class="solution">
+    <section class="history-panel">
+      <div class="section-heading"><div><p class="eyebrow">TON PARCOURS</p><h2>Historique des résultats</h2></div><button class="text-button" id="clear-history">Effacer l’historique</button></div>
+      <div id="history-list" class="history-list"><p class="muted">Aucune partie terminée pour le moment.</p></div>
+    </section>
+  </main>
+  <footer class="footer">ExamQuiz Haiti <span>•</span> Apprendre, tester et progresser.</footer>
 
-          <strong>
-            📝 Résolution :
-          </strong>
-
-          <div class="solution-steps">
-
-            ${solution.replace(/\n/g,"<br>")}
-
-          </div>
-
-        </div>
-        `
-        :
-        ""
+  <script>
+  window.biologieNiveaux = {
+  "debutant": {
+    "title": "Niveau 1 — Débutant",
+    "pointsPerQuestion": 1,
+    "questions": [
+      {
+        "question": "Qu'est-ce qu'une cellule ?",
+        "options": [
+          "Absorber les nutriments issus de la digestion.",
+          "Gregor Mendel, grâce à ses travaux sur les petits pois.",
+          "C'est l'unité de base structurelle et fonctionnelle de tout être vivant.",
+          "La cellule végétale possède une paroi cellulaire, des chloroplastes et une grande vacuole, contrairement à la cellule animale."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce que l'ADN ?",
+        "options": [
+          "L'acide désoxyribonucléique, la molécule qui porte l'information génétique.",
+          "L'estomac.",
+          "Permettre la coagulation du sang lors d'une blessure.",
+          "Une portion d'ADN qui code pour un caractère héréditaire précis."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle du système digestif ?",
+        "options": [
+          "Défendre l'organisme contre les infections et les maladies.",
+          "Le pancréas.",
+          "Dans la bouche, grâce à la mastication et à la salive.",
+          "Transformer les aliments en nutriments absorbables par le corps."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe pompe le sang dans tout le corps ?",
+        "options": [
+          "Transporter l'oxygène des poumons vers les tissus du corps.",
+          "Transmettre les messages nerveux entre le cerveau et le reste du corps.",
+          "La thyroïde.",
+          "Le cœur."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe filtre le sang et produit l'urine ?",
+        "options": [
+          "Le rein.",
+          "Une cellule spécialisée qui transmet des signaux nerveux.",
+          "Les testicules.",
+          "Stocker l'urine avant son élimination."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel système coordonne les actions du corps grâce à des signaux électriques ?",
+        "options": [
+          "Le ribosome.",
+          "Le système nerveux.",
+          "La période de transformations physiques qui mène à la maturité sexuelle.",
+          "Le cerveau."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce que la fécondation ?",
+        "options": [
+          "Dans le noyau, sous forme d'ADN.",
+          "Dans l'utérus de la mère.",
+          "L'union d'un spermatozoïde et d'un ovule pour former une nouvelle cellule appelée zygote.",
+          "Un changement dans la séquence de l'ADN qui peut modifier un caractère."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle est la différence entre une cellule animale et une cellule végétale ?",
+        "options": [
+          "La mitochondrie, souvent appelée « centrale énergétique » de la cellule.",
+          "46 chromosomes, soit 23 paires.",
+          "La cellule végétale possède une paroi cellulaire, des chloroplastes et une grande vacuole, contrairement à la cellule animale.",
+          "Absorber l'eau et former les selles."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce qu'un gène ?",
+        "options": [
+          "Absorber les nutriments issus de la digestion.",
+          "Le poumon.",
+          "Une portion d'ADN qui code pour un caractère héréditaire précis.",
+          "Gregor Mendel, grâce à ses travaux sur les petits pois."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Où commence la digestion ?",
+        "options": [
+          "L'estomac.",
+          "Réguler le taux de sucre (glucose) dans le sang.",
+          "Permettre la coagulation du sang lors d'une blessure.",
+          "Dans la bouche, grâce à la mastication et à la salive."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle des globules rouges ?",
+        "options": [
+          "206 os.",
+          "Défendre l'organisme contre les infections et les maladies.",
+          "Le pancréas.",
+          "Transporter l'oxygène des poumons vers les tissus du corps."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle de la vessie ?",
+        "options": [
+          "Les ovaires.",
+          "Transmettre les messages nerveux entre le cerveau et le reste du corps.",
+          "La thyroïde.",
+          "Stocker l'urine avant son élimination."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe est le centre de contrôle du système nerveux ?",
+        "options": [
+          "Les testicules.",
+          "Une cellule spécialisée qui transmet des signaux nerveux.",
+          "Le cerveau.",
+          "Une fine couche qui entoure la cellule et contrôle les échanges avec l'extérieur."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Où se développe le fœtus pendant la grossesse ?",
+        "options": [
+          "Dans l'utérus de la mère.",
+          "La période de transformations physiques qui mène à la maturité sexuelle.",
+          "La mitose produit deux cellules identiques à la cellule mère ; la méiose produit des cellules sexuelles avec la moitié des chromosomes.",
+          "Le ribosome."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organite produit l'énergie de la cellule ?",
+        "options": [
+          "La mitochondrie, souvent appelée « centrale énergétique » de la cellule.",
+          "Dans le noyau, sous forme d'ADN.",
+          "Un changement dans la séquence de l'ADN qui peut modifier un caractère.",
+          "Le foie."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qui est considéré comme le père de la génétique moderne ?",
+        "options": [
+          "Le processus par lequel les cellules produisent de l'énergie à partir du glucose et de l'oxygène.",
+          "Gregor Mendel, grâce à ses travaux sur les petits pois.",
+          "Absorber l'eau et former les selles.",
+          "46 chromosomes, soit 23 paires."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe produit le suc gastrique ?",
+        "options": [
+          "Le poumon.",
+          "Une maladie liée à un mauvais contrôle du taux de sucre dans le sang.",
+          "L'estomac.",
+          "Absorber les nutriments issus de la digestion."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle des globules blancs ?",
+        "options": [
+          "C'est l'unité de base structurelle et fonctionnelle de tout être vivant.",
+          "Réguler le taux de sucre (glucose) dans le sang.",
+          "Permettre la coagulation du sang lors d'une blessure.",
+          "Défendre l'organisme contre les infections et les maladies."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle glande régule le métabolisme du corps ?",
+        "options": [
+          "L'acide désoxyribonucléique, la molécule qui porte l'information génétique.",
+          "Le pancréas.",
+          "206 os.",
+          "La thyroïde."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce qu'un neurone ?",
+        "options": [
+          "Transmettre les messages nerveux entre le cerveau et le reste du corps.",
+          "Une cellule spécialisée qui transmet des signaux nerveux.",
+          "Transformer les aliments en nutriments absorbables par le corps.",
+          "Les ovaires."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce que la puberté ?",
+        "options": [
+          "Les testicules.",
+          "Une fine couche qui entoure la cellule et contrôle les échanges avec l'extérieur.",
+          "Le cœur.",
+          "La période de transformations physiques qui mène à la maturité sexuelle."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Où se trouve le matériel génétique dans la cellule ?",
+        "options": [
+          "Dans le noyau, sous forme d'ADN.",
+          "Le rein.",
+          "Le ribosome.",
+          "La mitose produit deux cellules identiques à la cellule mère ; la méiose produit des cellules sexuelles avec la moitié des chromosomes."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Combien de chromosomes possède une cellule humaine normale ?",
+        "options": [
+          "Le foie.",
+          "Le système nerveux.",
+          "46 chromosomes, soit 23 paires.",
+          "Un changement dans la séquence de l'ADN qui peut modifier un caractère."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle de l'intestin grêle ?",
+        "options": [
+          "Absorber les nutriments issus de la digestion.",
+          "Le processus par lequel les cellules produisent de l'énergie à partir du glucose et de l'oxygène.",
+          "L'union d'un spermatozoïde et d'un ovule pour former une nouvelle cellule appelée zygote.",
+          "Absorber l'eau et former les selles."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle des plaquettes sanguines ?",
+        "options": [
+          "La cellule végétale possède une paroi cellulaire, des chloroplastes et une grande vacuole, contrairement à la cellule animale.",
+          "Le poumon.",
+          "Permettre la coagulation du sang lors d'une blessure.",
+          "Une maladie liée à un mauvais contrôle du taux de sucre dans le sang."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle glande produit l'insuline ?",
+        "options": [
+          "Une portion d'ADN qui code pour un caractère héréditaire précis.",
+          "Réguler le taux de sucre (glucose) dans le sang.",
+          "C'est l'unité de base structurelle et fonctionnelle de tout être vivant.",
+          "Le pancréas."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle de la moelle épinière ?",
+        "options": [
+          "206 os.",
+          "Dans la bouche, grâce à la mastication et à la salive.",
+          "L'acide désoxyribonucléique, la molécule qui porte l'information génétique.",
+          "Transmettre les messages nerveux entre le cerveau et le reste du corps."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe produit les spermatozoïdes ?",
+        "options": [
+          "Les testicules.",
+          "Transporter l'oxygène des poumons vers les tissus du corps.",
+          "Transformer les aliments en nutriments absorbables par le corps.",
+          "Les ovaires."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organite est responsable de la synthèse des protéines ?",
+        "options": [
+          "Le cœur.",
+          "Stocker l'urine avant son élimination.",
+          "Une fine couche qui entoure la cellule et contrôle les échanges avec l'extérieur.",
+          "Le ribosome."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce qu'une mutation génétique ?",
+        "options": [
+          "Un changement dans la séquence de l'ADN qui peut modifier un caractère.",
+          "La mitose produit deux cellules identiques à la cellule mère ; la méiose produit des cellules sexuelles avec la moitié des chromosomes.",
+          "Le cerveau.",
+          "Le rein."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle du gros intestin ?",
+        "options": [
+          "Le foie.",
+          "Absorber l'eau et former les selles.",
+          "Dans l'utérus de la mère.",
+          "Le système nerveux."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe permet les échanges gazeux entre l'oxygène et le dioxyde de carbone ?",
+        "options": [
+          "Le processus par lequel les cellules produisent de l'énergie à partir du glucose et de l'oxygène.",
+          "Le poumon.",
+          "La mitochondrie, souvent appelée « centrale énergétique » de la cellule.",
+          "L'union d'un spermatozoïde et d'un ovule pour former une nouvelle cellule appelée zygote."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel est le rôle de l'insuline ?",
+        "options": [
+          "Gregor Mendel, grâce à ses travaux sur les petits pois.",
+          "Réguler le taux de sucre (glucose) dans le sang.",
+          "La cellule végétale possède une paroi cellulaire, des chloroplastes et une grande vacuole, contrairement à la cellule animale.",
+          "Une maladie liée à un mauvais contrôle du taux de sucre dans le sang."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Combien d'os compte le squelette humain adulte ?",
+        "options": [
+          "206 os.",
+          "L'estomac.",
+          "Une portion d'ADN qui code pour un caractère héréditaire précis.",
+          "C'est l'unité de base structurelle et fonctionnelle de tout être vivant."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe produit les ovules ?",
+        "options": [
+          "Les ovaires.",
+          "Dans la bouche, grâce à la mastication et à la salive.",
+          "Défendre l'organisme contre les infections et les maladies.",
+          "L'acide désoxyribonucléique, la molécule qui porte l'information génétique."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce que la membrane plasmique ?",
+        "options": [
+          "La thyroïde.",
+          "Transporter l'oxygène des poumons vers les tissus du corps.",
+          "Une fine couche qui entoure la cellule et contrôle les échanges avec l'extérieur.",
+          "Transformer les aliments en nutriments absorbables par le corps."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quelle est la différence entre la mitose et la méiose ?",
+        "options": [
+          "Stocker l'urine avant son élimination.",
+          "Une cellule spécialisée qui transmet des signaux nerveux.",
+          "Le cœur.",
+          "La mitose produit deux cellules identiques à la cellule mère ; la méiose produit des cellules sexuelles avec la moitié des chromosomes."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Quel organe produit la bile ?",
+        "options": [
+          "Le cerveau.",
+          "Le foie.",
+          "La période de transformations physiques qui mène à la maturité sexuelle.",
+          "Le rein."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce que la respiration cellulaire ?",
+        "options": [
+          "Dans le noyau, sous forme d'ADN.",
+          "Dans l'utérus de la mère.",
+          "Le système nerveux.",
+          "Le processus par lequel les cellules produisent de l'énergie à partir du glucose et de l'oxygène."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 1 — Débutant"
+      },
+      {
+        "question": "Qu'est-ce que le diabète ?",
+        "options": [
+          "La mitochondrie, souvent appelée « centrale énergétique » de la cellule.",
+          "Une maladie liée à un mauvais contrôle du taux de sucre dans le sang.",
+          "L'union d'un spermatozoïde et d'un ovule pour former une nouvelle cellule appelée zygote.",
+          "46 chromosomes, soit 23 paires."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 1 — Débutant"
       }
-
-
-      <div class="answer">
-
-        <strong>
-          ✅ Réponse :
-        </strong>
-
-        <br><br>
-
-        ${answer}
-
-      </div>
-
-    `;
-
-
-    questionsContainer.appendChild(
-      card
-    );
-
-  });
-
-
-  /* RETOUR EN HAUT */
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
-}
-
-
-/* ============================= */
-/* BOUTON BIOLOGIE */
-/* ============================= */
-
-biologyBtn.addEventListener(
-  "click",
-  ()=>{
-
-    afficherQuestions(
-      biologieQuestions,
-      "🧬 Biologie"
-    );
-
+    ]
+  },
+  "intermediaire": {
+    "title": "Niveau 2 — Intermédiaire",
+    "pointsPerQuestion": 2,
+    "questions": [
+      {
+        "question": "Qu'est-ce qu'un écosystème ?",
+        "options": [
+          "Elles servent à la construction et à la réparation des tissus.",
+          "Une protéine produite par le système immunitaire qui reconnaît spécifiquement certaines substances étrangères.",
+          "Réaliser la photosynthèse grâce à la lumière du soleil.",
+          "Un ensemble formé par les êtres vivants et leur environnement physique, en interaction."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quels sont les principaux groupes de nutriments ?",
+        "options": [
+          "Un agent infectieux microscopique qui a besoin d'une cellule hôte pour se reproduire.",
+          "Décomposer la matière organique morte pour la recycler dans l'environnement.",
+          "Le mécanisme par lequel les individus possédant des caractéristiques favorables dans un milieu ont tendance à davantage survivre et à se reproduire.",
+          "Les glucides, les protéines, les lipides, les vitamines, les minéraux et l'eau."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'une bactérie ?",
+        "options": [
+          "L'ensemble des mécanismes qui protègent le corps contre les infections et les maladies.",
+          "Absorber l'eau et les minéraux du sol et ancrer la plante.",
+          "Elle intervient dans presque toutes les réactions chimiques du corps et régule la température corporelle.",
+          "Un micro-organisme unicellulaire, sans noyau délimité."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelles sont les principales parties d'une plante ?",
+        "options": [
+          "Parce qu'ils ciblent des mécanismes propres aux bactéries, absents chez les virus.",
+          "La racine, la tige, les feuilles, les fleurs et les fruits.",
+          "Charles Darwin.",
+          "L'ensemble des chaînes alimentaires interconnectées dans un écosystème."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que l'évolution des espèces ?",
+        "options": [
+          "Une maladie liée à une anomalie génétique pouvant être transmise des parents aux enfants.",
+          "Le processus par lequel une graine se développe en une nouvelle plante.",
+          "Ils stockent l'énergie et participent notamment à la protection des organes.",
+          "Le processus par lequel les populations d'êtres vivants changent au fil des générations."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'une maladie infectieuse ?",
+        "options": [
+          "Une suite d'organismes où chacun se nourrit du précédent.",
+          "Une caractéristique qui favorise la survie et la reproduction d'un organisme dans son environnement.",
+          "Un médicament utilisé pour traiter certaines infections bactériennes.",
+          "Une maladie causée par un agent pathogène comme une bactérie, un virus ou un champignon."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que la biodiversité ?",
+        "options": [
+          "Le transfert du pollen des étamines vers le pistil, permettant la reproduction des plantes.",
+          "Ils fournissent l'énergie principale au corps.",
+          "La variété des espèces vivantes présentes dans un milieu donné.",
+          "Elle permet de réduire la transmission de nombreuses maladies infectieuses."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des protéines dans le corps ?",
+        "options": [
+          "Une bactérie est une cellule capable de se reproduire de façon autonome dans des conditions favorables, tandis qu'un virus doit utiliser une cellule hôte pour se multiplier.",
+          "Un organisme, comme une plante, capable de produire sa propre nourriture.",
+          "Un reste ou une empreinte d'un organisme ancien conservé dans la roche.",
+          "Elles servent à la construction et à la réparation des tissus."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un virus ?",
+        "options": [
+          "Réaliser la photosynthèse grâce à la lumière du soleil.",
+          "Elles régulent de nombreuses fonctions vitales et contribuent au bon fonctionnement du système immunitaire.",
+          "Un agent infectieux microscopique qui a besoin d'une cellule hôte pour se reproduire.",
+          "Une protéine produite par le système immunitaire qui reconnaît spécifiquement certaines substances étrangères."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des racines chez une plante ?",
+        "options": [
+          "Absorber l'eau et les minéraux du sol et ancrer la plante.",
+          "Décomposer la matière organique morte pour la recycler dans l'environnement.",
+          "Une préparation qui stimule le système immunitaire pour prévenir une maladie.",
+          "Le mécanisme par lequel les individus possédant des caractéristiques favorables dans un milieu ont tendance à davantage survivre et à se reproduire."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qui a développé la théorie de l'évolution par sélection naturelle ?",
+        "options": [
+          "Elle capte la lumière du soleil pour permettre la photosynthèse et donne la couleur verte aux plantes.",
+          "Elle intervient dans presque toutes les réactions chimiques du corps et régule la température corporelle.",
+          "Charles Darwin.",
+          "L'ensemble des mécanismes qui protègent le corps contre les infections et les maladies."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'une maladie héréditaire ?",
+        "options": [
+          "Une pression du sang anormalement élevée dans les artères.",
+          "L'ensemble des chaînes alimentaires interconnectées dans un écosystème.",
+          "Une maladie liée à une anomalie génétique pouvant être transmise des parents aux enfants.",
+          "Parce qu'ils ciblent des mécanismes propres aux bactéries, absents chez les virus."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'une chaîne alimentaire ?",
+        "options": [
+          "Une suite d'organismes où chacun se nourrit du précédent.",
+          "Le processus par lequel une graine se développe en une nouvelle plante.",
+          "Un organisme qui se nourrit d'autres êtres vivants.",
+          "Ils stockent l'énergie et participent notamment à la protection des organes."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des glucides dans l'alimentation ?",
+        "options": [
+          "Une caractéristique qui favorise la survie et la reproduction d'un organisme dans son environnement.",
+          "Un médicament utilisé pour traiter certaines infections bactériennes.",
+          "Un déséquilibre dans l'apport en nutriments, par excès ou par carence.",
+          "Ils fournissent l'énergie principale au corps."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quelle est la différence entre une bactérie et un virus ?",
+        "options": [
+          "Le transfert du pollen des étamines vers le pistil, permettant la reproduction des plantes.",
+          "Une bactérie est une cellule capable de se reproduire de façon autonome dans des conditions favorables, tandis qu'un virus doit utiliser une cellule hôte pour se multiplier.",
+          "Elle permet de réduire la transmission de nombreuses maladies infectieuses.",
+          "Un organisme qui se nourrit de matière organique en décomposition ou en parasitant d'autres organismes."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des feuilles chez une plante ?",
+        "options": [
+          "Un organisme, comme une plante, capable de produire sa propre nourriture.",
+          "Un reste ou une empreinte d'un organisme ancien conservé dans la roche.",
+          "Elle apporte les nutriments nécessaires au bon fonctionnement de l'organisme et contribue à prévenir certaines maladies.",
+          "Réaliser la photosynthèse grâce à la lumière du soleil."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que la sélection naturelle ?",
+        "options": [
+          "Le processus par lequel les plantes fabriquent leur nourriture à partir de la lumière du soleil, de l'eau et du dioxyde de carbone.",
+          "Une protéine produite par le système immunitaire qui reconnaît spécifiquement certaines substances étrangères.",
+          "Elles régulent de nombreuses fonctions vitales et contribuent au bon fonctionnement du système immunitaire.",
+          "Le mécanisme par lequel les individus possédant des caractéristiques favorables dans un milieu ont tendance à davantage survivre et à se reproduire."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que le système immunitaire ?",
+        "options": [
+          "Une préparation qui stimule le système immunitaire pour prévenir une maladie.",
+          "Décomposer la matière organique morte pour la recycler dans l'environnement.",
+          "L'ensemble des mécanismes qui protègent le corps contre les infections et les maladies.",
+          "Un ensemble formé par les êtres vivants et leur environnement physique, en interaction."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un réseau alimentaire ?",
+        "options": [
+          "Les glucides, les protéines, les lipides, les vitamines, les minéraux et l'eau.",
+          "L'ensemble des chaînes alimentaires interconnectées dans un écosystème.",
+          "Elle capte la lumière du soleil pour permettre la photosynthèse et donne la couleur verte aux plantes.",
+          "Elle intervient dans presque toutes les réactions chimiques du corps et régule la température corporelle."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des lipides dans le corps ?",
+        "options": [
+          "Parce qu'ils ciblent des mécanismes propres aux bactéries, absents chez les virus.",
+          "Une pression du sang anormalement élevée dans les artères.",
+          "Un micro-organisme unicellulaire, sans noyau délimité.",
+          "Ils stockent l'énergie et participent notamment à la protection des organes."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un antibiotique ?",
+        "options": [
+          "Un organisme qui se nourrit d'autres êtres vivants.",
+          "La racine, la tige, les feuilles, les fleurs et les fruits.",
+          "Le processus par lequel une graine se développe en une nouvelle plante.",
+          "Un médicament utilisé pour traiter certaines infections bactériennes."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que la pollinisation ?",
+        "options": [
+          "Le processus par lequel les populations d'êtres vivants changent au fil des générations.",
+          "Une caractéristique qui favorise la survie et la reproduction d'un organisme dans son environnement.",
+          "Le transfert du pollen des étamines vers le pistil, permettant la reproduction des plantes.",
+          "Un déséquilibre dans l'apport en nutriments, par excès ou par carence."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un fossile ?",
+        "options": [
+          "Un organisme qui se nourrit de matière organique en décomposition ou en parasitant d'autres organismes.",
+          "Elle permet de réduire la transmission de nombreuses maladies infectieuses.",
+          "Une maladie causée par un agent pathogène comme une bactérie, un virus ou un champignon.",
+          "Un reste ou une empreinte d'un organisme ancien conservé dans la roche."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un anticorps ?",
+        "options": [
+          "Une protéine produite par le système immunitaire qui reconnaît spécifiquement certaines substances étrangères.",
+          "Elle apporte les nutriments nécessaires au bon fonctionnement de l'organisme et contribue à prévenir certaines maladies.",
+          "La variété des espèces vivantes présentes dans un milieu donné.",
+          "Un organisme, comme une plante, capable de produire sa propre nourriture."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des décomposeurs dans la nature ?",
+        "options": [
+          "Décomposer la matière organique morte pour la recycler dans l'environnement.",
+          "Elles régulent de nombreuses fonctions vitales et contribuent au bon fonctionnement du système immunitaire.",
+          "Le processus par lequel les plantes fabriquent leur nourriture à partir de la lumière du soleil, de l'eau et du dioxyde de carbone.",
+          "Elles servent à la construction et à la réparation des tissus."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Pourquoi l'eau est-elle essentielle à la vie ?",
+        "options": [
+          "Elle intervient dans presque toutes les réactions chimiques du corps et régule la température corporelle.",
+          "Une préparation qui stimule le système immunitaire pour prévenir une maladie.",
+          "Un agent infectieux microscopique qui a besoin d'une cellule hôte pour se reproduire.",
+          "Un ensemble formé par les êtres vivants et leur environnement physique, en interaction."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Pourquoi les antibiotiques sont-ils inefficaces contre les virus ?",
+        "options": [
+          "Les glucides, les protéines, les lipides, les vitamines, les minéraux et l'eau.",
+          "Elle capte la lumière du soleil pour permettre la photosynthèse et donne la couleur verte aux plantes.",
+          "Absorber l'eau et les minéraux du sol et ancrer la plante.",
+          "Parce qu'ils ciblent des mécanismes propres aux bactéries, absents chez les virus."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que la germination ?",
+        "options": [
+          "Charles Darwin.",
+          "Le processus par lequel une graine se développe en une nouvelle plante.",
+          "Un micro-organisme unicellulaire, sans noyau délimité.",
+          "Une pression du sang anormalement élevée dans les artères."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que l'adaptation chez un être vivant ?",
+        "options": [
+          "Une caractéristique qui favorise la survie et la reproduction d'un organisme dans son environnement.",
+          "Une maladie liée à une anomalie génétique pouvant être transmise des parents aux enfants.",
+          "Un organisme qui se nourrit d'autres êtres vivants.",
+          "La racine, la tige, les feuilles, les fleurs et les fruits."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Pourquoi l'hygiène est-elle importante pour la santé ?",
+        "options": [
+          "Une suite d'organismes où chacun se nourrit du précédent.",
+          "Le processus par lequel les populations d'êtres vivants changent au fil des générations.",
+          "Un déséquilibre dans l'apport en nutriments, par excès ou par carence.",
+          "Elle permet de réduire la transmission de nombreuses maladies infectieuses."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un producteur dans un écosystème ?",
+        "options": [
+          "Un organisme qui se nourrit de matière organique en décomposition ou en parasitant d'autres organismes.",
+          "Une maladie causée par un agent pathogène comme une bactérie, un virus ou un champignon.",
+          "Un organisme, comme une plante, capable de produire sa propre nourriture.",
+          "Ils fournissent l'énergie principale au corps."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle des vitamines dans l'organisme ?",
+        "options": [
+          "La variété des espèces vivantes présentes dans un milieu donné.",
+          "Une bactérie est une cellule capable de se reproduire de façon autonome dans des conditions favorables, tandis qu'un virus doit utiliser une cellule hôte pour se multiplier.",
+          "Elle apporte les nutriments nécessaires au bon fonctionnement de l'organisme et contribue à prévenir certaines maladies.",
+          "Elles régulent de nombreuses fonctions vitales et contribuent au bon fonctionnement du système immunitaire."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un vaccin ?",
+        "options": [
+          "Le processus par lequel les plantes fabriquent leur nourriture à partir de la lumière du soleil, de l'eau et du dioxyde de carbone.",
+          "Elles servent à la construction et à la réparation des tissus.",
+          "Réaliser la photosynthèse grâce à la lumière du soleil.",
+          "Une préparation qui stimule le système immunitaire pour prévenir une maladie."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Quel est le rôle de la chlorophylle ?",
+        "options": [
+          "Elle capte la lumière du soleil pour permettre la photosynthèse et donne la couleur verte aux plantes.",
+          "Un ensemble formé par les êtres vivants et leur environnement physique, en interaction.",
+          "Un agent infectieux microscopique qui a besoin d'une cellule hôte pour se reproduire.",
+          "Le mécanisme par lequel les individus possédant des caractéristiques favorables dans un milieu ont tendance à davantage survivre et à se reproduire."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que l'hypertension artérielle ?",
+        "options": [
+          "Une pression du sang anormalement élevée dans les artères.",
+          "L'ensemble des mécanismes qui protègent le corps contre les infections et les maladies.",
+          "Absorber l'eau et les minéraux du sol et ancrer la plante.",
+          "Les glucides, les protéines, les lipides, les vitamines, les minéraux et l'eau."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un consommateur dans un écosystème ?",
+        "options": [
+          "Un micro-organisme unicellulaire, sans noyau délimité.",
+          "Charles Darwin.",
+          "Un organisme qui se nourrit d'autres êtres vivants.",
+          "L'ensemble des chaînes alimentaires interconnectées dans un écosystème."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que la malnutrition ?",
+        "options": [
+          "Ils stockent l'énergie et participent notamment à la protection des organes.",
+          "Une maladie liée à une anomalie génétique pouvant être transmise des parents aux enfants.",
+          "Un déséquilibre dans l'apport en nutriments, par excès ou par carence.",
+          "La racine, la tige, les feuilles, les fleurs et les fruits."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce qu'un champignon (mycète) ?",
+        "options": [
+          "Une suite d'organismes où chacun se nourrit du précédent.",
+          "Un organisme qui se nourrit de matière organique en décomposition ou en parasitant d'autres organismes.",
+          "Un médicament utilisé pour traiter certaines infections bactériennes.",
+          "Le processus par lequel les populations d'êtres vivants changent au fil des générations."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Pourquoi une alimentation équilibrée est-elle importante ?",
+        "options": [
+          "Elle apporte les nutriments nécessaires au bon fonctionnement de l'organisme et contribue à prévenir certaines maladies.",
+          "Le transfert du pollen des étamines vers le pistil, permettant la reproduction des plantes.",
+          "Ils fournissent l'énergie principale au corps.",
+          "Une maladie causée par un agent pathogène comme une bactérie, un virus ou un champignon."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      },
+      {
+        "question": "Qu'est-ce que la photosynthèse ?",
+        "options": [
+          "Le processus par lequel les plantes fabriquent leur nourriture à partir de la lumière du soleil, de l'eau et du dioxyde de carbone.",
+          "Un reste ou une empreinte d'un organisme ancien conservé dans la roche.",
+          "Une bactérie est une cellule capable de se reproduire de façon autonome dans des conditions favorables, tandis qu'un virus doit utiliser une cellule hôte pour se multiplier.",
+          "La variété des espèces vivantes présentes dans un milieu donné."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 2 — Intermédiaire"
+      }
+    ]
+  },
+  "avance": {
+    "title": "Niveau 3 — Avancé",
+    "pointsPerQuestion": 3,
+    "questions": [
+      {
+        "question": "Qu'est-ce que la réplication de l'ADN ?",
+        "options": [
+          "Le processus par lequel une nouvelle espèce se forme, généralement à partir de l'isolement reproductif d'une population.",
+          "Une espèce que l'on ne trouve naturellement que dans une région géographique précise.",
+          "Le processus par lequel une molécule d'ADN se duplique pour produire deux molécules identiques avant la division cellulaire.",
+          "Le transfert d'allèles d'une population à une autre par la migration et la reproduction d'individus."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que l'homéostasie ?",
+        "options": [
+          "La synthèse d'une protéine à partir de l'information portée par l'ARN messager, réalisée par les ribosomes.",
+          "Une molécule qui transporte les acides aminés jusqu'au ribosome durant la traduction, selon la correspondance avec l'anticodon.",
+          "Le maintien d'un état d'équilibre stable des paramètres internes de l'organisme malgré les variations du milieu extérieur.",
+          "L'ensemble des règles qui associent chaque codon d'ARN à un acide aminé spécifique ou à un signal d'arrêt."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle est la différence entre l'immunité innée et l'immunité adaptative ?",
+        "options": [
+          "Un mécanisme de régulation où une variation d'un paramètre déclenche une réponse qui la ramène vers sa valeur normale.",
+          "L'immunité innée est une défense immédiate et non spécifique présente dès la naissance, tandis que l'immunité adaptative est spécifique à un agent pathogène et se développe après exposition.",
+          "Par une dépolarisation électrique appelée potentiel d'action, qui se propage le long de l'axone.",
+          "Une substance chimique libérée par un neurone qui transmet le signal nerveux à la cellule suivante."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la capacité limite (capacité de charge) d'un écosystème ?",
+        "options": [
+          "Ils détruisent directement les cellules infectées ou anormales et coordonnent la réponse immunitaire.",
+          "Le nombre maximal d'individus d'une espèce qu'un écosystème peut soutenir durablement compte tenu de ses ressources.",
+          "La capacité du système immunitaire à répondre plus rapidement et plus efficacement lors d'un second contact avec un antigène déjà rencontré.",
+          "Une maladie où le système immunitaire attaque par erreur les cellules et tissus normaux de l'organisme."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la transcription génétique ?",
+        "options": [
+          "La variation aléatoire des fréquences alléliques dans une population, plus marquée dans les petites populations.",
+          "Le processus par lequel deux espèces influencent réciproquement leur évolution, comme dans les relations prédateur-proie.",
+          "Le changement progressif de la composition d'une communauté vivante dans un milieu donné au fil du temps.",
+          "La synthèse d'une molécule d'ARN messager à partir d'un brin d'ADN matrice."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Comment le corps régule-t-il la glycémie ?",
+        "options": [
+          "L'ADN est double brin et contient de la thymine et du désoxyribose, tandis que l'ARN est simple brin et contient de l'uracile et du ribose.",
+          "Un changement d'un seul nucléotide dans la séquence d'ADN, pouvant modifier ou non la protéine produite.",
+          "Par l'action antagoniste de deux hormones pancréatiques : l'insuline, qui abaisse la glycémie, et le glucagon, qui l'élève.",
+          "Une séquence de trois nucléotides de l'ARN messager qui code pour un acide aminé précis."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'un antigène ?",
+        "options": [
+          "La partie du système nerveux qui régule les fonctions involontaires du corps, comme la digestion et le rythme cardiaque.",
+          "La zone de communication entre deux neurones, où l'information est transmise par des molécules appelées neurotransmetteurs.",
+          "Il coordonne les fonctions du système nerveux et du système endocrinien pour maintenir l'homéostasie, notamment la température et la faim.",
+          "Une substance étrangère capable de déclencher une réponse immunitaire spécifique."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la spéciation ?",
+        "options": [
+          "Il infecte et détruit progressivement les lymphocytes T, affaiblissant la capacité de l'organisme à se défendre contre les infections.",
+          "Ils se différencient en plasmocytes qui produisent des anticorps spécifiques contre un antigène.",
+          "Il introduit un antigène atténué ou inactivé qui stimule la production d'anticorps et la formation de cellules mémoires sans provoquer la maladie.",
+          "Le processus par lequel une nouvelle espèce se forme, généralement à partir de l'isolement reproductif d'une population."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la traduction génétique ?",
+        "options": [
+          "Le transfert d'allèles d'une population à une autre par la migration et la reproduction d'individus.",
+          "Une espèce que l'on ne trouve naturellement que dans une région géographique précise.",
+          "Le transfert d'énergie des producteurs vers les différents niveaux de consommateurs, avec une perte importante à chaque niveau trophique.",
+          "La synthèse d'une protéine à partir de l'information portée par l'ARN messager, réalisée par les ribosomes."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'un système de rétroaction négative (feedback négatif) ?",
+        "options": [
+          "Une molécule qui transporte les acides aminés jusqu'au ribosome durant la traduction, selon la correspondance avec l'anticodon.",
+          "Une mutation germinale affecte les cellules reproductrices et peut être transmise à la descendance, tandis qu'une mutation somatique n'affecte que l'individu porteur.",
+          "L'ensemble des règles qui associent chaque codon d'ARN à un acide aminé spécifique ou à un signal d'arrêt.",
+          "Un mécanisme de régulation où une variation d'un paramètre déclenche une réponse qui la ramène vers sa valeur normale."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel est le rôle des lymphocytes T ?",
+        "options": [
+          "Ils détruisent directement les cellules infectées ou anormales et coordonnent la réponse immunitaire.",
+          "Le système sympathique prépare le corps à l'action (stress, danger), tandis que le système parasympathique favorise le repos et la récupération.",
+          "Une substance chimique libérée par un neurone qui transmet le signal nerveux à la cellule suivante.",
+          "Par une dépolarisation électrique appelée potentiel d'action, qui se propage le long de l'axone."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la dérive génétique ?",
+        "options": [
+          "L'accumulation croissante de substances toxiques dans les organismes à mesure que l'on monte dans la chaîne alimentaire.",
+          "La capacité du système immunitaire à répondre plus rapidement et plus efficacement lors d'un second contact avec un antigène déjà rencontré.",
+          "La variation aléatoire des fréquences alléliques dans une population, plus marquée dans les petites populations.",
+          "Une maladie où le système immunitaire attaque par erreur les cellules et tissus normaux de l'organisme."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'un codon ?",
+        "options": [
+          "Le processus par lequel deux espèces influencent réciproquement leur évolution, comme dans les relations prédateur-proie.",
+          "Le changement progressif de la composition d'une communauté vivante dans un milieu donné au fil du temps.",
+          "Une séquence de trois nucléotides de l'ARN messager qui code pour un acide aminé précis.",
+          "L'échange de segments de chromatides entre chromosomes homologues pendant la méiose, source de brassage génétique."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel est le rôle de l'hypothalamus dans la régulation de l'organisme ?",
+        "options": [
+          "Il coordonne les fonctions du système nerveux et du système endocrinien pour maintenir l'homéostasie, notamment la température et la faim.",
+          "L'ADN est double brin et contient de la thymine et du désoxyribose, tandis que l'ARN est simple brin et contient de l'uracile et du ribose.",
+          "Par la filtration du sang au niveau des néphrons, suivie de la réabsorption sélective de l'eau et des substances utiles et de l'excrétion des déchets.",
+          "Un changement d'un seul nucléotide dans la séquence d'ADN, pouvant modifier ou non la protéine produite."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quel est le rôle des lymphocytes B ?",
+        "options": [
+          "Ils se différencient en plasmocytes qui produisent des anticorps spécifiques contre un antigène.",
+          "La zone de communication entre deux neurones, où l'information est transmise par des molécules appelées neurotransmetteurs.",
+          "La partie du système nerveux qui régule les fonctions involontaires du corps, comme la digestion et le rythme cardiaque.",
+          "Chaque individu possède deux allèles pour un caractère, qui se séparent lors de la formation des gamètes, chacun n'en recevant qu'un."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que le flux génétique ?",
+        "options": [
+          "C'est la pression exercée par les solutés qui régule les mouvements d'eau à travers la membrane cellulaire, essentielle à l'équilibre hydrique de la cellule.",
+          "Le transfert d'allèles d'une population à une autre par la migration et la reproduction d'individus.",
+          "Il introduit un antigène atténué ou inactivé qui stimule la production d'anticorps et la formation de cellules mémoires sans provoquer la maladie.",
+          "Il infecte et détruit progressivement les lymphocytes T, affaiblissant la capacité de l'organisme à se défendre contre les infections."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que l'ARN de transfert (ARNt) ?",
+        "options": [
+          "Un phénomène où l'allèle dominant ne masque pas complètement l'allèle récessif, produisant un phénotype intermédiaire.",
+          "Une espèce que l'on ne trouve naturellement que dans une région géographique précise.",
+          "Une molécule qui transporte les acides aminés jusqu'au ribosome durant la traduction, selon la correspondance avec l'anticodon.",
+          "Le transfert d'énergie des producteurs vers les différents niveaux de consommateurs, avec une perte importante à chaque niveau trophique."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Comment se transmet un influx nerveux le long d'un neurone ?",
+        "options": [
+          "Une mutation germinale affecte les cellules reproductrices et peut être transmise à la descendance, tandis qu'une mutation somatique n'affecte que l'individu porteur.",
+          "Par une dépolarisation électrique appelée potentiel d'action, qui se propage le long de l'axone.",
+          "L'ensemble des règles qui associent chaque codon d'ARN à un acide aminé spécifique ou à un signal d'arrêt.",
+          "Le processus par lequel une molécule d'ADN se duplique pour produire deux molécules identiques avant la division cellulaire."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la mémoire immunitaire ?",
+        "options": [
+          "La capacité du système immunitaire à répondre plus rapidement et plus efficacement lors d'un second contact avec un antigène déjà rencontré.",
+          "Le maintien d'un état d'équilibre stable des paramètres internes de l'organisme malgré les variations du milieu extérieur.",
+          "Une substance chimique libérée par un neurone qui transmet le signal nerveux à la cellule suivante.",
+          "Le système sympathique prépare le corps à l'action (stress, danger), tandis que le système parasympathique favorise le repos et la récupération."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la coévolution ?",
+        "options": [
+          "L'accumulation croissante de substances toxiques dans les organismes à mesure que l'on monte dans la chaîne alimentaire.",
+          "Une maladie où le système immunitaire attaque par erreur les cellules et tissus normaux de l'organisme.",
+          "Le processus par lequel deux espèces influencent réciproquement leur évolution, comme dans les relations prédateur-proie.",
+          "L'immunité innée est une défense immédiate et non spécifique présente dès la naissance, tandis que l'immunité adaptative est spécifique à un agent pathogène et se développe après exposition."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle est la différence entre l'ADN et l'ARN ?",
+        "options": [
+          "Le nombre maximal d'individus d'une espèce qu'un écosystème peut soutenir durablement compte tenu de ses ressources.",
+          "Le changement progressif de la composition d'une communauté vivante dans un milieu donné au fil du temps.",
+          "L'ADN est double brin et contient de la thymine et du désoxyribose, tandis que l'ARN est simple brin et contient de l'uracile et du ribose.",
+          "L'échange de segments de chromatides entre chromosomes homologues pendant la méiose, source de brassage génétique."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'une synapse ?",
+        "options": [
+          "Par la filtration du sang au niveau des néphrons, suivie de la réabsorption sélective de l'eau et des substances utiles et de l'excrétion des déchets.",
+          "Un changement d'un seul nucléotide dans la séquence d'ADN, pouvant modifier ou non la protéine produite.",
+          "La zone de communication entre deux neurones, où l'information est transmise par des molécules appelées neurotransmetteurs.",
+          "La synthèse d'une molécule d'ARN messager à partir d'un brin d'ADN matrice."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Comment fonctionne un vaccin sur le plan immunologique ?",
+        "options": [
+          "Il introduit un antigène atténué ou inactivé qui stimule la production d'anticorps et la formation de cellules mémoires sans provoquer la maladie.",
+          "Chaque individu possède deux allèles pour un caractère, qui se séparent lors de la formation des gamètes, chacun n'en recevant qu'un.",
+          "Par l'action antagoniste de deux hormones pancréatiques : l'insuline, qui abaisse la glycémie, et le glucagon, qui l'élève.",
+          "La partie du système nerveux qui régule les fonctions involontaires du corps, comme la digestion et le rythme cardiaque."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'une espèce endémique ?",
+        "options": [
+          "Il infecte et détruit progressivement les lymphocytes T, affaiblissant la capacité de l'organisme à se défendre contre les infections.",
+          "Une substance étrangère capable de déclencher une réponse immunitaire spécifique.",
+          "C'est la pression exercée par les solutés qui régule les mouvements d'eau à travers la membrane cellulaire, essentielle à l'équilibre hydrique de la cellule.",
+          "Une espèce que l'on ne trouve naturellement que dans une région géographique précise."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que le code génétique ?",
+        "options": [
+          "Le processus par lequel une nouvelle espèce se forme, généralement à partir de l'isolement reproductif d'une population.",
+          "L'ensemble des règles qui associent chaque codon d'ARN à un acide aminé spécifique ou à un signal d'arrêt.",
+          "Un phénomène où l'allèle dominant ne masque pas complètement l'allèle récessif, produisant un phénotype intermédiaire.",
+          "Le transfert d'énergie des producteurs vers les différents niveaux de consommateurs, avec une perte importante à chaque niveau trophique."
+        ],
+        "correctIndex": 1,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'un neurotransmetteur ?",
+        "options": [
+          "La synthèse d'une protéine à partir de l'information portée par l'ARN messager, réalisée par les ribosomes.",
+          "Le processus par lequel une molécule d'ADN se duplique pour produire deux molécules identiques avant la division cellulaire.",
+          "Une mutation germinale affecte les cellules reproductrices et peut être transmise à la descendance, tandis qu'une mutation somatique n'affecte que l'individu porteur.",
+          "Une substance chimique libérée par un neurone qui transmet le signal nerveux à la cellule suivante."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'une maladie auto-immune ?",
+        "options": [
+          "Le maintien d'un état d'équilibre stable des paramètres internes de l'organisme malgré les variations du milieu extérieur.",
+          "Un mécanisme de régulation où une variation d'un paramètre déclenche une réponse qui la ramène vers sa valeur normale.",
+          "Une maladie où le système immunitaire attaque par erreur les cellules et tissus normaux de l'organisme.",
+          "Le système sympathique prépare le corps à l'action (stress, danger), tandis que le système parasympathique favorise le repos et la récupération."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la succession écologique ?",
+        "options": [
+          "Le changement progressif de la composition d'une communauté vivante dans un milieu donné au fil du temps.",
+          "L'accumulation croissante de substances toxiques dans les organismes à mesure que l'on monte dans la chaîne alimentaire.",
+          "L'immunité innée est une défense immédiate et non spécifique présente dès la naissance, tandis que l'immunité adaptative est spécifique à un agent pathogène et se développe après exposition.",
+          "Ils détruisent directement les cellules infectées ou anormales et coordonnent la réponse immunitaire."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce qu'une mutation ponctuelle ?",
+        "options": [
+          "Un changement d'un seul nucléotide dans la séquence d'ADN, pouvant modifier ou non la protéine produite.",
+          "L'échange de segments de chromatides entre chromosomes homologues pendant la méiose, source de brassage génétique.",
+          "La variation aléatoire des fréquences alléliques dans une population, plus marquée dans les petites populations.",
+          "Le nombre maximal d'individus d'une espèce qu'un écosystème peut soutenir durablement compte tenu de ses ressources."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que le système nerveux autonome ?",
+        "options": [
+          "Une séquence de trois nucléotides de l'ARN messager qui code pour un acide aminé précis.",
+          "La synthèse d'une molécule d'ARN messager à partir d'un brin d'ADN matrice.",
+          "La partie du système nerveux qui régule les fonctions involontaires du corps, comme la digestion et le rythme cardiaque.",
+          "Par la filtration du sang au niveau des néphrons, suivie de la réabsorption sélective de l'eau et des substances utiles et de l'excrétion des déchets."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Comment le VIH affaiblit-il le système immunitaire ?",
+        "options": [
+          "Chaque individu possède deux allèles pour un caractère, qui se séparent lors de la formation des gamètes, chacun n'en recevant qu'un.",
+          "Il coordonne les fonctions du système nerveux et du système endocrinien pour maintenir l'homéostasie, notamment la température et la faim.",
+          "Il infecte et détruit progressivement les lymphocytes T, affaiblissant la capacité de l'organisme à se défendre contre les infections.",
+          "Par l'action antagoniste de deux hormones pancréatiques : l'insuline, qui abaisse la glycémie, et le glucagon, qui l'élève."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que le flux d'énergie dans un écosystème ?",
+        "options": [
+          "Ils se différencient en plasmocytes qui produisent des anticorps spécifiques contre un antigène.",
+          "C'est la pression exercée par les solutés qui régule les mouvements d'eau à travers la membrane cellulaire, essentielle à l'équilibre hydrique de la cellule.",
+          "Une substance étrangère capable de déclencher une réponse immunitaire spécifique.",
+          "Le transfert d'énergie des producteurs vers les différents niveaux de consommateurs, avec une perte importante à chaque niveau trophique."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle est la différence entre une mutation germinale et une mutation somatique ?",
+        "options": [
+          "Le transfert d'allèles d'une population à une autre par la migration et la reproduction d'individus.",
+          "Le processus par lequel une nouvelle espèce se forme, généralement à partir de l'isolement reproductif d'une population.",
+          "Une mutation germinale affecte les cellules reproductrices et peut être transmise à la descendance, tandis qu'une mutation somatique n'affecte que l'individu porteur.",
+          "Un phénomène où l'allèle dominant ne masque pas complètement l'allèle récessif, produisant un phénotype intermédiaire."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Quelle est la différence entre le système sympathique et le système parasympathique ?",
+        "options": [
+          "La synthèse d'une protéine à partir de l'information portée par l'ARN messager, réalisée par les ribosomes.",
+          "Le processus par lequel une molécule d'ADN se duplique pour produire deux molécules identiques avant la division cellulaire.",
+          "Une molécule qui transporte les acides aminés jusqu'au ribosome durant la traduction, selon la correspondance avec l'anticodon.",
+          "Le système sympathique prépare le corps à l'action (stress, danger), tandis que le système parasympathique favorise le repos et la récupération."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la biomagnification ?",
+        "options": [
+          "L'accumulation croissante de substances toxiques dans les organismes à mesure que l'on monte dans la chaîne alimentaire.",
+          "Par une dépolarisation électrique appelée potentiel d'action, qui se propage le long de l'axone.",
+          "Un mécanisme de régulation où une variation d'un paramètre déclenche une réponse qui la ramène vers sa valeur normale.",
+          "Le maintien d'un état d'équilibre stable des paramètres internes de l'organisme malgré les variations du milieu extérieur."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que le crossing-over ?",
+        "options": [
+          "La capacité du système immunitaire à répondre plus rapidement et plus efficacement lors d'un second contact avec un antigène déjà rencontré.",
+          "L'immunité innée est une défense immédiate et non spécifique présente dès la naissance, tandis que l'immunité adaptative est spécifique à un agent pathogène et se développe après exposition.",
+          "L'échange de segments de chromatides entre chromosomes homologues pendant la méiose, source de brassage génétique.",
+          "Ils détruisent directement les cellules infectées ou anormales et coordonnent la réponse immunitaire."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Comment le rein régule-t-il la composition du sang ?",
+        "options": [
+          "Par la filtration du sang au niveau des néphrons, suivie de la réabsorption sélective de l'eau et des substances utiles et de l'excrétion des déchets.",
+          "Le processus par lequel deux espèces influencent réciproquement leur évolution, comme dans les relations prédateur-proie.",
+          "Le nombre maximal d'individus d'une espèce qu'un écosystème peut soutenir durablement compte tenu de ses ressources.",
+          "La variation aléatoire des fréquences alléliques dans une population, plus marquée dans les petites populations."
+        ],
+        "correctIndex": 0,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la loi de la ségrégation de Mendel ?",
+        "options": [
+          "La synthèse d'une molécule d'ARN messager à partir d'un brin d'ADN matrice.",
+          "L'ADN est double brin et contient de la thymine et du désoxyribose, tandis que l'ARN est simple brin et contient de l'uracile et du ribose.",
+          "Une séquence de trois nucléotides de l'ARN messager qui code pour un acide aminé précis.",
+          "Chaque individu possède deux allèles pour un caractère, qui se séparent lors de la formation des gamètes, chacun n'en recevant qu'un."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la pression osmotique et pourquoi est-elle importante pour la cellule ?",
+        "options": [
+          "Par l'action antagoniste de deux hormones pancréatiques : l'insuline, qui abaisse la glycémie, et le glucagon, qui l'élève.",
+          "Il coordonne les fonctions du système nerveux et du système endocrinien pour maintenir l'homéostasie, notamment la température et la faim.",
+          "C'est la pression exercée par les solutés qui régule les mouvements d'eau à travers la membrane cellulaire, essentielle à l'équilibre hydrique de la cellule.",
+          "La zone de communication entre deux neurones, où l'information est transmise par des molécules appelées neurotransmetteurs."
+        ],
+        "correctIndex": 2,
+        "categorie": "Niveau 3 — Avancé"
+      },
+      {
+        "question": "Qu'est-ce que la dominance incomplète ?",
+        "options": [
+          "Une substance étrangère capable de déclencher une réponse immunitaire spécifique.",
+          "Il introduit un antigène atténué ou inactivé qui stimule la production d'anticorps et la formation de cellules mémoires sans provoquer la maladie.",
+          "Ils se différencient en plasmocytes qui produisent des anticorps spécifiques contre un antigène.",
+          "Un phénomène où l'allèle dominant ne masque pas complètement l'allèle récessif, produisant un phénotype intermédiaire."
+        ],
+        "correctIndex": 3,
+        "categorie": "Niveau 3 — Avancé"
+      }
+    ]
   }
-);
+};
+  </script>
+  <script>
+/* Interface du quiz Biologie — ExamQuiz Haiti.
+   La banque des 120 questions est intégrée directement dans cette page. */
+(() => {
+  "use strict";
 
+  const QUESTIONS_PER_GAME = 5;
+  const HISTORY_KEY = "examquiz_biologie_history_v1";
+  const LEVELS = {
+    debutant: { label: "Débutant", points: 1 },
+    intermediaire: { label: "Intermédiaire", points: 2 },
+    avance: { label: "Avancé", points: 3 }
+  };
 
-/* ============================= */
-/* BOUTON GÉOLOGIE */
-/* ============================= */
+  const $ = (id) => document.getElementById(id);
+  const screens = {
+    home: $("home-screen"),
+    quiz: $("quiz-screen"),
+    result: $("result-screen")
+  };
 
-geologyBtn.addEventListener(
-  "click",
-  ()=>{
+  let currentLevel = null;
+  let questions = [];
+  let questionIndex = 0;
+  let score = 0;
+  let correctAnswers = 0;
+  let answered = false;
 
-    afficherQuestions(
-      geologieQuestions,
-      "🌍 Géologie"
-    );
-
+  function showScreen(name) {
+    Object.entries(screens).forEach(([key, element]) => {
+      element.classList.toggle("hidden", key !== name);
+    });
+    $("history-list").classList.toggle("hidden", name !== "home");
+    document.querySelector(".history-panel").classList.toggle("hidden", name !== "home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
-);
 
-
-/* ============================= */
-/* BOUTON CHIMIE */
-/* ============================= */
-
-chemistryBtn.addEventListener(
-  "click",
-  ()=>{
-
-    afficherQuestions(
-      chimieQuestions,
-      "⚗️ Chimie"
-    );
-
+  function getLevelQuestions(level) {
+    const source = window.biologieNiveaux?.[level];
+    if (!source || !Array.isArray(source.questions)) return [];
+    return source.questions;
   }
-);
 
-
-/* ============================= */
-/* BOUTON ANGLAIS */
-/* ============================= */
-
-anglaisBtn.addEventListener(
-  "click",
-  ()=>{
-
-    afficherQuestions(
-      anglaisQuestions,
-      "🇬🇧 Anglais"
-    );
-
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
   }
-);
 
-
-/* ============================= */
-/* BOUTON MATHÉMATIQUES */
-/* ============================= */
-
-mathematiquesBtn.addEventListener(
-  "click",
-  ()=>{
-
-    afficherQuestions(
-      mathematiquesQuestions,
-      "➗ Mathématiques"
-    );
-
+  function startLevel(level) {
+    const bank = getLevelQuestions(level);
+    if (bank.length < QUESTIONS_PER_GAME) {
+      alert("Les questions de ce niveau ne sont pas encore chargées. Vérifie la banque de questions intégrée dans cette page.");
+      return;
+    }
+    currentLevel = level;
+    questions = shuffle(bank).slice(0, QUESTIONS_PER_GAME);
+    questionIndex = 0;
+    score = 0;
+    correctAnswers = 0;
+    $("current-level").textContent = LEVELS[level].label;
+    $("score-counter").textContent = "Score : 0";
+    showScreen("quiz");
+    renderQuestion();
   }
-);
 
+  function renderQuestion() {
+    answered = false;
+    const q = questions[questionIndex];
+    $("question-counter").textContent = `Question ${questionIndex + 1} sur ${QUESTIONS_PER_GAME}`;
+    $("progress-fill").style.width = `${((questionIndex + 1) / QUESTIONS_PER_GAME) * 100}%`;
+    $("question-text").textContent = q.question || q.enonce || "Question indisponible";
+    $("question-category").textContent = q.categorie || "BIOLOGIE";
+    $("feedback").classList.add("hidden");
+    $("next-question").classList.add("hidden");
+    $("next-question").textContent = questionIndex === QUESTIONS_PER_GAME - 1 ? "Voir mon résultat" : "Question suivante";
 
-/* ============================= */
-/* BOUTON PHYSIQUE */
-/* ============================= */
-
-physiqueBtn.addEventListener(
-  "click",
-  ()=>{
-
-    afficherQuestions(
-      physiqueQuestions,
-      "⚡ Physique"
-    );
-
+    const answerList = $("answer-list");
+    answerList.replaceChildren();
+    const choices = q.options || q.choix || q.reponses;
+    if (!Array.isArray(choices) || choices.length < 2) {
+      answerList.textContent = "Format des réponses non reconnu dans le fichier de questions.";
+      return;
+    }
+    choices.forEach((choice, index) => {
+      const button = document.createElement("button");
+      button.className = "answer-option";
+      button.type = "button";
+      button.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+      button.addEventListener("click", () => chooseAnswer(index, button));
+      answerList.appendChild(button);
+    });
   }
-);
 
+  function getCorrectIndex(q) {
+    if (Number.isInteger(q.correctIndex)) return q.correctIndex;
+    if (Number.isInteger(q.bonneReponseIndex)) return q.bonneReponseIndex;
+    if (Number.isInteger(q.reponseIndex)) return q.reponseIndex;
+    const answer = q.answer ?? q.reponse ?? q.bonneReponse ?? q.correctAnswer;
+    const choices = q.options || q.choix || q.reponses || [];
+    if (typeof answer === "string") return choices.findIndex(x => String(x).trim().toLowerCase() === answer.trim().toLowerCase());
+    return -1;
+  }
 
-/* ============================= */
-/* BOUTON RETOUR AUX CATÉGORIES */
-/* ============================= */
-
-backBtn.addEventListener(
-  "click",
-  ()=>{
-
-    /* CACHER LA PAGE DES QUESTIONS */
-
-    questionsPage.style.display =
-      "none";
-
-
-    /* RÉAFFICHER LES CATÉGORIES */
-
-    categories.style.display =
-      "grid";
-
-
-    /* EFFACER LES QUESTIONS */
-
-    questionsContainer.innerHTML =
-      "";
-
-
-    /* REMONTER EN HAUT DE LA PAGE */
-
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
+  function chooseAnswer(selectedIndex, selectedButton) {
+    if (answered) return;
+    answered = true;
+    const q = questions[questionIndex];
+    const correctIndex = getCorrectIndex(q);
+    const buttons = [...$("answer-list").querySelectorAll("button")];
+    buttons.forEach((button, index) => {
+      button.disabled = true;
+      if (index === correctIndex) button.classList.add("correct");
     });
 
+    const isCorrect = selectedIndex === correctIndex && correctIndex >= 0;
+    if (isCorrect) {
+      correctAnswers++;
+      score += LEVELS[currentLevel].points;
+      selectedButton.classList.add("correct");
+      $("feedback").textContent = `Bonne réponse ! +${LEVELS[currentLevel].points} point${LEVELS[currentLevel].points > 1 ? "s" : ""}.`;
+    } else {
+      selectedButton.classList.add("incorrect");
+      const correctText = correctIndex >= 0 ? buttons[correctIndex]?.textContent : null;
+      $("feedback").textContent = correctText ? `Réponse incorrecte. Bonne réponse : ${correctText}` : "Réponse incorrecte. La bonne réponse n'est pas renseignée dans la banque de questions.";
+    }
+    $("score-counter").textContent = `Score : ${score}`;
+    $("feedback").classList.remove("hidden");
+    $("next-question").classList.remove("hidden");
   }
-);
 
-</script>
+  function finishLevel() {
+    const maxScore = QUESTIONS_PER_GAME * LEVELS[currentLevel].points;
+    const record = {
+      level: currentLevel,
+      label: LEVELS[currentLevel].label,
+      score,
+      maxScore,
+      correct: correctAnswers,
+      total: QUESTIONS_PER_GAME,
+      date: new Date().toISOString()
+    };
+    const history = readHistory();
+    history.unshift(record);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+    $("result-title").textContent = `${correctAnswers} bonne${correctAnswers > 1 ? "s" : ""} réponse${correctAnswers > 1 ? "s" : ""} sur ${QUESTIONS_PER_GAME}`;
+    $("result-score").textContent = `${score} / ${maxScore} points`;
+    $("result-detail").textContent = `Niveau ${LEVELS[currentLevel].label}. Ton résultat est enregistré dans l’historique de Biologie.`;
+    showScreen("result");
+  }
 
+  function readHistory() {
+    try {
+      const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  }
+
+  function renderHistory() {
+    const history = readHistory();
+    const list = $("history-list");
+    list.replaceChildren();
+    if (!history.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "Aucune partie terminée pour le moment.";
+      list.appendChild(empty);
+      return;
+    }
+    history.slice(0, 8).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      const date = new Date(item.date).toLocaleDateString("fr-FR");
+      const label = document.createElement("span");
+      label.textContent = `${item.label} · ${item.correct}/${item.total} bonnes réponses · ${date}`;
+      const scoreLabel = document.createElement("strong");
+      scoreLabel.textContent = `${item.score}/${item.maxScore} pts`;
+      row.append(label, scoreLabel);
+      list.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll("[data-level]").forEach(button => {
+    button.addEventListener("click", () => startLevel(button.dataset.level));
+  });
+  $("quit-quiz").addEventListener("click", () => { showScreen("home"); renderHistory(); });
+  $("next-question").addEventListener("click", () => {
+    if (!answered) return;
+    if (questionIndex < QUESTIONS_PER_GAME - 1) {
+      questionIndex++;
+      renderQuestion();
+    } else finishLevel();
+  });
+  $("replay-level").addEventListener("click", () => startLevel(currentLevel));
+  $("back-to-levels").addEventListener("click", () => { showScreen("home"); renderHistory(); });
+  $("clear-history").addEventListener("click", () => {
+    if (confirm("Veux-tu vraiment effacer l’historique des résultats de Biologie ?")) {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+    }
+  });
+
+  $("total-questions").textContent = Object.values(window.biologieNiveaux || {})
+    .reduce((sum, level) => sum + (Array.isArray(level.questions) ? level.questions.length : 0), 0) || "120";
+  renderHistory();
+})();
+
+  </script>
 </body>
 </html>
