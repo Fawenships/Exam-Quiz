@@ -1018,6 +1018,28 @@
         font-size:13px;
       }
     }
+
+    /* BOULES DE NOËL */
+    .noel { position:absolute; top:0; left:0; right:0; height:0; z-index:5; pointer-events:none; }
+    .noel span { position:absolute; top:0; left:var(--x); width:2px; height:var(--f); background:rgba(255,255,255,.55);
+      transform-origin:top center; animation:balance var(--d) ease-in-out infinite alternate; }
+    .noel span::before { content:""; position:absolute; top:100%; left:-4px; width:10px; height:6px; border-radius:2px; background:#e6c35c; }
+    .noel span::after { content:""; position:absolute; top:calc(100% + 5px); left:-13px; width:28px; height:28px; border-radius:50%;
+      background:radial-gradient(circle at 32% 30%, #fff 0 6%, var(--c) 35%, rgba(0,0,0,.45) 130%), var(--c);
+      box-shadow:0 4px 10px rgba(0,0,0,.25); }
+    @keyframes balance { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+    @media (max-width:700px) { .noel span:nth-child(even) { display:none; } .noel span::after { width:22px; height:22px; left:-10px; } }
+    @media (prefers-reduced-motion:reduce) { .noel span { animation:none; } }
+
+
+    /* SAPIN */
+    .sapin { position:absolute; left:4%; bottom:24px; width:170px; z-index:4; pointer-events:none; }
+    .sapin circle { animation:clignote 1.6s ease-in-out infinite alternate; }
+    .sapin circle:nth-of-type(even) { animation-delay:-.8s; }
+    @keyframes clignote { from { opacity:1; } to { opacity:.35; } }
+    @media (max-width:700px) { .sapin { width:90px; bottom:14px; } }
+    @media (prefers-reduced-motion:reduce) { .sapin circle { animation:none; } }
+
   </style>
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c532e7bd-bac6-49b1-82a3-96c2414645a4"></script>
@@ -1058,6 +1080,53 @@
   <!-- ACCUEIL -->
 
   <section class="hero" id="accueil">
+
+    <svg class="sapin" viewBox="0 0 120 180" aria-hidden="true">
+      <rect x="50" y="152" width="20" height="24" rx="2" fill="#7a4a21"/>
+      <path d="M60 58 L112 158 H8 Z" fill="#146b3a"/>
+      <path d="M60 40 L102 122 H18 Z" fill="#188046"/>
+      <path d="M60 22 L90 82 H30 Z" fill="#1e9653"/>
+      <path d="M60 4 L64 16 L77 16 L67 24 L71 36 L60 29 L49 36 L53 24 L43 16 L56 16 Z" fill="#ffd54a"/>
+      <circle cx="60" cy="58" r="5" fill="#d7263d"/>
+      <circle cx="42" cy="86" r="5" fill="#f2b705"/>
+      <circle cx="74" cy="90" r="5" fill="#2f80ed"/>
+      <circle cx="55" cy="104" r="5" fill="#fff"/>
+      <circle cx="33" cy="122" r="5" fill="#d7263d"/>
+      <circle cx="68" cy="128" r="5" fill="#f2b705"/>
+      <circle cx="88" cy="118" r="5" fill="#fff"/>
+      <circle cx="50" cy="142" r="5" fill="#2f80ed"/>
+      <circle cx="84" cy="146" r="5" fill="#d7263d"/>
+      <circle cx="24" cy="148" r="5" fill="#fff"/>
+    </svg>
+
+
+    <div class="noel" aria-hidden="true">
+      <span style="--x:2.0%;--f:30px;--d:2.4s;--c:#d7263d"></span>
+      <span style="--x:6.2%;--f:66px;--d:2.7s;--c:#f2b705"></span>
+      <span style="--x:10.3%;--f:20px;--d:3.0s;--c:#2f80ed"></span>
+      <span style="--x:14.5%;--f:50px;--d:3.3s;--c:#1b998b"></span>
+      <span style="--x:18.7%;--f:14px;--d:3.6s;--c:#8e44ad"></span>
+      <span style="--x:22.9%;--f:32px;--d:2.4s;--c:#d7263d"></span>
+      <span style="--x:27.0%;--f:18px;--d:2.7s;--c:#f2b705"></span>
+      <span style="--x:31.2%;--f:40px;--d:3.0s;--c:#2f80ed"></span>
+      <span style="--x:35.4%;--f:10px;--d:3.3s;--c:#1b998b"></span>
+      <span style="--x:39.6%;--f:32px;--d:3.6s;--c:#8e44ad"></span>
+      <span style="--x:43.7%;--f:18px;--d:2.4s;--c:#d7263d"></span>
+      <span style="--x:47.9%;--f:40px;--d:2.7s;--c:#f2b705"></span>
+      <span style="--x:52.1%;--f:10px;--d:3.0s;--c:#2f80ed"></span>
+      <span style="--x:56.3%;--f:32px;--d:3.3s;--c:#1b998b"></span>
+      <span style="--x:60.4%;--f:18px;--d:3.6s;--c:#8e44ad"></span>
+      <span style="--x:64.6%;--f:40px;--d:2.4s;--c:#d7263d"></span>
+      <span style="--x:68.8%;--f:10px;--d:2.7s;--c:#f2b705"></span>
+      <span style="--x:73.0%;--f:32px;--d:3.0s;--c:#2f80ed"></span>
+      <span style="--x:77.1%;--f:18px;--d:3.3s;--c:#1b998b"></span>
+      <span style="--x:81.3%;--f:58px;--d:3.6s;--c:#8e44ad"></span>
+      <span style="--x:85.5%;--f:26px;--d:2.4s;--c:#d7263d"></span>
+      <span style="--x:89.7%;--f:30px;--d:2.7s;--c:#f2b705"></span>
+      <span style="--x:93.8%;--f:66px;--d:3.0s;--c:#2f80ed"></span>
+      <span style="--x:98.0%;--f:20px;--d:3.3s;--c:#1b998b"></span>
+    </div>
+
 
     <div class="hero-content">
 
